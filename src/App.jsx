@@ -80,6 +80,18 @@ export default function App() {
             radial-gradient(ellipse at 10% 90%, rgba(76,91,184,.13), transparent 38%);
         }
         .hero-content { max-width: 780px; padding: 100px 0; }
+
+        .profile-photo {
+          width: 165px;
+          height: 165px;
+          object-fit: cover;
+          object-position: center 25%;
+          border-radius: 50%;
+          border: 4px solid rgba(190,165,255,.65);
+          box-shadow: 0 0 35px rgba(153,117,245,.3);
+          margin-bottom: 30px;
+        }
+
         .eyebrow {
           color: #b99dff; letter-spacing: 4px;
           font-size: 11px; font-weight: 700; margin-bottom: 25px;
@@ -216,6 +228,7 @@ export default function App() {
           .hero { min-height: 570px; }
           .hero-content { padding: 85px 0; }
           .hero-description { font-size: 14px; }
+          .profile-photo { width: 135px; height: 135px; }
           section { padding: 75px 0; }
           .about-grid { grid-template-columns: 1fr; gap: 30px; }
           .skills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -241,6 +254,13 @@ export default function App() {
         <header className="hero" id="home">
           <div className="container">
             <div className="hero-content">
+
+              <img
+                src="https://raw.githubusercontent.com/madusha-dev-bit/madusha-portfolio/main/Madusha-Portfolio-Photo.png"
+                alt="Madusha"
+                className="profile-photo"
+              />
+
               <p className="eyebrow">SOFTWARE ENGINEERING UNDERGRADUATE</p>
               <h1>Creating Digital<br /><span>Experiences.</span></h1>
               <p className="hero-description">
