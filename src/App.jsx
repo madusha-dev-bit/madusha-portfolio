@@ -90,6 +90,7 @@ export default function App() {
           border: 4px solid rgba(190,165,255,.65);
           box-shadow: 0 0 35px rgba(153,117,245,.3);
           margin-bottom: 30px;
+          display: block;
         }
 
         .eyebrow {
@@ -254,9 +255,8 @@ export default function App() {
         <header className="hero" id="home">
           <div className="container">
             <div className="hero-content">
-
               <img
-                src="https://raw.githubusercontent.com/madusha-dev-bit/madusha-portfolio/main/Madusha-Portfolio-Photo.png"
+                src="https://raw.githubusercontent.com/madusha-dev-bit/madusha-portfolio/main/Madusha-Portfolio-Photo-1.png"
                 alt="Madusha"
                 className="profile-photo"
               />
