@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const skills = [
   "HTML & CSS",
@@ -40,28 +40,142 @@ const projects = [
 ];
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [formStatus, setFormStatus] = useState("");
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    setSending(true);
+    setFormStatus("");
+
+    try {
+      const response = await fetch(
+        "https://formsubmit.app/f/a9fkpyuhes",
+        {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      setFormStatus(
+        "Thank you! Your message has been sent successfully."
+      );
+      form.reset();
+    } catch (error) {
+      setFormStatus(
+        "Message could not be sent. Please try again or email me directly."
+      );
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+
+        html {
+          scroll-behavior: smooth;
+          scroll-padding-top: 90px;
+        }
 
         body {
           background: #080a16;
           color: #f4f1ff;
           font-family: 'DM Sans', sans-serif;
+          overflow-x: hidden;
         }
 
         a { color: inherit; text-decoration: none; }
-        .app { overflow: hidden; }
-        .container { width: min(1100px, 90%); margin: auto; }
+
+        button, input, textarea {
+          font-family: inherit;
+        }
+
+        .app {
+          overflow: hidden;
+          position: relative;
+          isolation: isolate;
+        }
+
+        .container {
+          width: min(1100px, 90%);
+          margin: auto;
+        }
+
+        /* Animated background effects */
+
+        .background-glow {
+          position: fixed;
+          width: 420px;
+          height: 420px;
+          border-radius: 50%;
+          filter: blur(110px);
+          opacity: .13;
+          pointer-events: none;
+          z-index: -1;
+          animation: glowMove 12s ease-in-out infinite alternate;
+        }
+
+        .glow-one {
+          background: #8657ec;
+          top: 10%;
+          left: -220px;
+        }
+
+        .glow-two {
+          background: #4269df;
+          right: -220px;
+          top: 55%;
+          animation-delay: 3s;
+        }
+
+        @keyframes glowMove {
+          from { transform: translate(0, 0) scale(.9); }
+          to { transform: translate(80px, 50px) scale(1.2); }
+        }
+
+        /* Navigation */
 
         nav {
           position: sticky;
           top: 0;
-          z-index: 10;
+          z-index: 100;
           background: rgba(8,10,22,.88);
           backdrop-filter: blur(18px);
           border-bottom: 1px solid rgba(190,165,255,.12);
@@ -88,9 +202,30 @@ export default function App() {
           gap: 25px;
           font-size: 13px;
           color: #c1bdd2;
+          align-items: center;
         }
 
-        .nav-links a:hover { color: #c4a9ff; }
+        .nav-links a {
+          transition: .3s;
+        }
+
+        .nav-links a:hover {
+          color: #c4a9ff;
+          transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+          display: none;
+          color: white;
+          background: transparent;
+          border: 1px solid rgba(190,165,255,.25);
+          border-radius: 8px;
+          padding: 7px 12px;
+          font-size: 22px;
+          cursor: pointer;
+        }
+
+        /* Hero */
 
         .hero {
           min-height: 650px;
@@ -98,13 +233,53 @@ export default function App() {
           align-items: center;
           position: relative;
           background:
-            radial-gradient(ellipse at 80% 40%, rgba(117,76,202,.23), transparent 42%),
-            radial-gradient(ellipse at 10% 90%, rgba(76,91,184,.13), transparent 38%);
+            linear-gradient(
+              90deg,
+              rgba(8,10,22,.96),
+              rgba(8,10,22,.82),
+              rgba(8,10,22,.93)
+            ),
+            url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85');
+          background-size: cover;
+          background-position: center;
+          background-attachment: fixed;
+        }
+
+        .hero::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background:
+            radial-gradient(
+              ellipse at 80% 40%,
+              rgba(117,76,202,.28),
+              transparent 42%
+            ),
+            radial-gradient(
+              ellipse at 10% 90%,
+              rgba(76,91,184,.18),
+              transparent 38%
+            );
         }
 
         .hero-content {
           max-width: 780px;
           padding: 100px 0;
+          position: relative;
+          z-index: 1;
+          animation: heroEnter 1s ease both;
+        }
+
+        @keyframes heroEnter {
+          from {
+            opacity: 0;
+            transform: translateY(35px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
         }
 
         .profile-photo {
@@ -114,8 +289,22 @@ export default function App() {
           object-position: center 25%;
           border-radius: 50%;
           border: 4px solid rgba(190,165,255,.65);
-          box-shadow: 0 0 35px rgba(153,117,245,.3);
+          box-shadow:
+            0 0 25px rgba(153,117,245,.3),
+            0 0 65px rgba(153,117,245,.12);
           margin-bottom: 30px;
+          animation: photoFloat 5s ease-in-out infinite;
+          transition: .4s;
+        }
+
+        .profile-photo:hover {
+          transform: scale(1.06);
+          box-shadow: 0 0 50px rgba(153,117,245,.5);
+        }
+
+        @keyframes photoFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-9px); }
         }
 
         .eyebrow {
@@ -137,6 +326,7 @@ export default function App() {
         h1 span {
           background: linear-gradient(100deg, #c8b3ff, #8b73df);
           -webkit-background-clip: text;
+          background-clip: text;
           color: transparent;
         }
 
@@ -159,8 +349,9 @@ export default function App() {
           border-radius: 7px;
           font-size: 13px;
           font-weight: 700;
-          transition: .25s;
+          transition: .3s;
           display: inline-block;
+          cursor: pointer;
         }
 
         .btn-primary {
@@ -172,9 +363,15 @@ export default function App() {
         .btn-secondary {
           border: 1px solid #51476e;
           color: #e5ddff;
+          background: rgba(15,13,30,.25);
         }
 
-        .btn:hover { transform: translateY(-3px); }
+        .btn:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 30px rgba(133,99,222,.25);
+        }
+
+        /* Sections */
 
         section { padding: 100px 0; }
 
@@ -198,6 +395,8 @@ export default function App() {
           line-height: 1.9;
         }
 
+        /* About */
+
         .about-grid {
           display: grid;
           grid-template-columns: 1.1fr .9fr;
@@ -210,6 +409,13 @@ export default function App() {
           border-radius: 15px;
           background: linear-gradient(145deg, #17162b, #101321);
           border: 1px solid rgba(190,165,255,.15);
+          transition: .3s;
+        }
+
+        .about-card:hover {
+          transform: translateY(-5px);
+          border-color: #a98cf2;
+          box-shadow: 0 15px 40px rgba(0,0,0,.2);
         }
 
         .about-card h3 {
@@ -223,6 +429,8 @@ export default function App() {
           line-height: 1.8;
           font-size: 14px;
         }
+
+        /* Skills */
 
         .skills-grid {
           display: grid;
@@ -239,14 +447,17 @@ export default function App() {
           background: #111322;
           color: #ddd5f5;
           font-size: 14px;
-          transition: .25s;
+          transition: .3s;
         }
 
         .skill:hover {
           border-color: #a98cf2;
-          transform: translateY(-4px);
+          transform: translateY(-5px);
           background: #19172d;
+          box-shadow: 0 10px 25px rgba(133,99,222,.13);
         }
+
+        /* Projects */
 
         .projects-grid {
           display: grid;
@@ -261,7 +472,26 @@ export default function App() {
           border-radius: 13px;
           background: #111322;
           border: 1px solid rgba(190,165,255,.14);
-          transition: .3s;
+          transition: .35s;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .project::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background: linear-gradient(90deg, #a98cf2, #5146a5);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: .35s;
+        }
+
+        .project:hover::before {
+          transform: scaleX(1);
         }
 
         .project:hover {
@@ -309,6 +539,8 @@ export default function App() {
           border-radius: 4px;
         }
 
+        /* Education */
+
         .education-list {
           display: grid;
           gap: 15px;
@@ -320,6 +552,12 @@ export default function App() {
           border-left: 2px solid #a98cf2;
           background: #111322;
           border-radius: 0 10px 10px 0;
+          transition: .3s;
+        }
+
+        .education-item:hover {
+          transform: translateX(6px);
+          background: #17162b;
         }
 
         .education-item h3 {
@@ -332,6 +570,8 @@ export default function App() {
           font-size: 13px;
           line-height: 1.7;
         }
+
+        /* Contact */
 
         .contact-box {
           text-align: center;
@@ -348,6 +588,81 @@ export default function App() {
           margin: 0 auto 28px;
         }
 
+        .contact-form {
+          width: min(600px, 100%);
+          margin: 35px auto 0;
+          padding: 25px;
+          text-align: left;
+          border: 1px solid rgba(190,165,255,.15);
+          background: rgba(8,10,22,.65);
+          border-radius: 13px;
+        }
+
+        .contact-form label {
+          display: block;
+          color: #dcd3f5;
+          font-size: 12px;
+          margin-bottom: 8px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+          display: block;
+          width: 100%;
+          padding: 14px;
+          margin-bottom: 18px;
+          color: white;
+          background: #0b0d1b;
+          border: 1px solid rgba(190,165,255,.2);
+          border-radius: 7px;
+          outline: none;
+          font-size: 13px;
+          transition: .3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+          border-color: #a98cf2;
+          box-shadow: 0 0 0 3px rgba(169,140,242,.1);
+        }
+
+        .contact-form textarea {
+          min-height: 130px;
+          resize: vertical;
+        }
+
+        .contact-form button {
+          width: 100%;
+          border: none;
+        }
+
+        .contact-form button:disabled {
+          opacity: .6;
+          cursor: not-allowed;
+          transform: none;
+        }
+
+        .form-status {
+          margin-top: 16px;
+          font-size: 13px;
+          line-height: 1.7;
+          color: #c9b8f4;
+          text-align: center;
+        }
+
+        .contact-email {
+          display: inline-block;
+          margin-top: 20px;
+          color: #c9b8f4;
+          font-size: 13px;
+        }
+
+        .contact-email:hover {
+          color: white;
+        }
+
+        /* Footer */
+
         footer {
           padding: 27px 0;
           text-align: center;
@@ -356,21 +671,72 @@ export default function App() {
           font-size: 12px;
         }
 
+        footer span { color: #b69aff; }
+
+        /* Scroll animations */
+
+        .reveal {
+          opacity: 0;
+          transform: translateY(28px);
+          transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .reveal.visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+
+        /* Mobile */
+
         @media(max-width: 760px) {
           .nav-inner {
-            flex-direction: column;
-            padding: 17px 0;
-            gap: 14px;
+            min-height: 70px;
+            flex-direction: row;
+            padding: 12px 0;
+            position: relative;
+          }
+
+          .menu-toggle {
+            display: block;
           }
 
           .nav-links {
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-            font-size: 11px;
+            display: none;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            padding: 22px;
+            background: rgba(12,13,30,.98);
+            border: 1px solid rgba(190,165,255,.15);
+            border-radius: 0 0 12px 12px;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 18px;
+            font-size: 13px;
           }
 
-          .hero { min-height: 570px; }
+          .nav-links.open {
+            display: flex;
+            animation: menuEnter .25s ease;
+          }
+
+          @keyframes menuEnter {
+            from {
+              opacity: 0;
+              transform: translateY(-8px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .hero {
+            min-height: 570px;
+            background-attachment: scroll;
+          }
+
           .hero-content { padding: 85px 0; }
           .hero-description { font-size: 14px; }
           .profile-photo { width: 135px; height: 135px; }
@@ -378,23 +744,63 @@ export default function App() {
           .about-grid { grid-template-columns: 1fr; gap: 30px; }
           .skills-grid { grid-template-columns: repeat(2, 1fr); }
           .projects-grid { grid-template-columns: 1fr; }
+          .contact-form { padding: 20px; }
+        }
+
+        @media(max-width: 420px) {
+          h1 {
+            font-size: 48px;
+          }
+
+          .buttons {
+            flex-direction: column;
+            align-items: stretch;
+          }
+
+          .buttons .btn {
+            text-align: center;
+          }
+
+          .contact-box {
+            padding: 45px 16px;
+          }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
+            scroll-behavior: auto !important;
+          }
         }
       `}</style>
 
       <div className="app">
+        <div className="background-glow glow-one"></div>
+        <div className="background-glow glow-two"></div>
+
         <nav>
           <div className="container nav-inner">
-            <a className="logo" href="#home">
+            <a className="logo" href="#home" onClick={closeMenu}>
               MADUSHA<span>.</span>
             </a>
 
-            <div className="nav-links">
-              <a href="#home">Home</a>
-              <a href="#about">About</a>
-              <a href="#skills">Skills</a>
-              <a href="#projects">Projects</a>
-              <a href="#education">Education</a>
-              <a href="#contact">Contact</a>
+            <button
+              className="menu-toggle"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? "×" : "☰"}
+            </button>
+
+            <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+              <a href="#home" onClick={closeMenu}>Home</a>
+              <a href="#about" onClick={closeMenu}>About</a>
+              <a href="#skills" onClick={closeMenu}>Skills</a>
+              <a href="#projects" onClick={closeMenu}>Projects</a>
+              <a href="#education" onClick={closeMenu}>Education</a>
+              <a href="#contact" onClick={closeMenu}>Contact</a>
             </div>
           </div>
         </nav>
@@ -444,7 +850,7 @@ export default function App() {
           </div>
         </header>
 
-        <section id="about">
+        <section id="about" className="reveal">
           <div className="container about-grid">
             <div>
               <p className="section-label">01 / ABOUT ME</p>
@@ -474,7 +880,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="skills">
+        <section id="skills" className="reveal">
           <div className="container">
             <p className="section-label">02 / WHAT I DO</p>
             <h2 className="section-title">Skills & Expertise.</h2>
@@ -492,7 +898,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="projects">
+        <section id="projects" className="reveal">
           <div className="container">
             <p className="section-label">03 / SELECTED WORK</p>
             <h2 className="section-title">Featured Projects.</h2>
@@ -524,7 +930,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="education">
+        <section id="education" className="reveal">
           <div className="container">
             <p className="section-label">04 / MY JOURNEY</p>
             <h2 className="section-title">Education.</h2>
@@ -548,7 +954,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contact">
+        <section id="contact" className="reveal">
           <div className="container">
             <div className="contact-box">
               <p className="section-label">05 / LET'S CONNECT</p>
@@ -569,12 +975,80 @@ export default function App() {
               >
                 Visit My GitHub ↗
               </a>
+
+              <form
+                className="contact-form"
+                onSubmit={handleSubmit}
+              >
+                <label htmlFor="contact-name">Your Name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  placeholder="Enter your name"
+                  required
+                />
+
+                <label htmlFor="contact-email">Your Email</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  required
+                />
+
+                <label htmlFor="contact-subject">Subject</label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  name="subject"
+                  placeholder="Message subject"
+                  required
+                />
+
+                <label htmlFor="contact-message">Your Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value="New Portfolio Contact Message"
+                />
+
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={sending}
+                >
+                  {sending ? "Sending..." : "Send Message ↗"}
+                </button>
+
+                {formStatus && (
+                  <p className="form-status" role="status">
+                    {formStatus}
+                  </p>
+                )}
+              </form>
+
+              <a
+                className="contact-email"
+                href="mailto:madushakaviduni2002@gmail.com"
+              >
+                madushakaviduni2002@gmail.com
+              </a>
             </div>
           </div>
         </section>
 
         <footer>
-          © {new Date().getFullYear()} Madusha. Designed with creativity.
+          © {new Date().getFullYear()} Madusha. Designed with{" "}
+          <span>creativity.</span>
         </footer>
       </div>
     </>
