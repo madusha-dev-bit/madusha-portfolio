@@ -358,9 +358,7 @@ function App() {
                   <div className="education-year">{item.year}</div>
 
                   <div className="education-details">
-                    <span>
-                      0{index + 1} / EDUCATION
-                    </span>
+                    <span>0{index + 1} / EDUCATION</span>
                     <h3>{item.institution}</h3>
                     <h4>{item.qualification}</h4>
                     <p>{item.description}</p>
@@ -483,18 +481,19 @@ function App() {
       </div>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
         :root {
-          --bg: #0b0a0c;
-          --surface: #131115;
-          --surface-light: #19151a;
-          --pink: #d9a1b8;
-          --pink-light: #efc4d4;
-          --pink-muted: #aa788e;
-          --white: #f5f0f2;
-          --muted: #a59ba1;
-          --border: rgba(217,161,184,0.18);
+          --bg: #080d1c;
+          --surface: #111a31;
+          --surface-light: #192342;
+          --navy: #0d1630;
+          --purple: #9b7afa;
+          --purple-light: #c2afff;
+          --blue: #74b6ff;
+          --white: #f5f4ff;
+          --muted: #a5aec5;
+          --border: rgba(155,122,250,0.20);
         }
 
         * {
@@ -519,14 +518,13 @@ function App() {
           font: inherit;
         }
 
-        button {
-          cursor: pointer;
-        }
+        button { cursor: pointer; }
 
         .portfolio {
           overflow: hidden;
           background:
-            radial-gradient(ellipse at 85% 5%, rgba(150,85,115,0.09), transparent 35%),
+            radial-gradient(ellipse at 85% 5%, rgba(112,76,211,.14), transparent 35%),
+            radial-gradient(ellipse at 5% 55%, rgba(40,100,180,.10), transparent 35%),
             var(--bg);
         }
 
@@ -539,19 +537,19 @@ function App() {
           position: sticky;
           top: 0;
           z-index: 100;
-          background: rgba(11,10,12,0.92);
+          background: rgba(8,13,28,.93);
           backdrop-filter: blur(18px);
           border-bottom: 1px solid var(--border);
         }
 
         .logo, .footer-logo {
-          font-family: 'Playfair Display', serif;
+          font-family: 'Space Grotesk', sans-serif;
           font-size: 34px;
           font-weight: 700;
         }
 
         .logo span, .footer-logo span {
-          color: var(--pink);
+          color: var(--purple);
         }
 
         .nav {
@@ -567,27 +565,28 @@ function App() {
         }
 
         .nav a:hover {
-          color: var(--pink-light);
+          color: var(--purple-light);
         }
 
         .header-link {
           border: 1px solid var(--border);
+          border-radius: 8px;
           padding: 11px 19px;
-          color: var(--pink-light);
+          color: var(--purple-light);
           font-size: 12px;
           transition: .3s;
         }
 
         .header-link:hover {
-          background: var(--pink);
-          color: var(--bg);
+          background: var(--purple);
+          color: #080d1c;
         }
 
         .menu-toggle {
           display: none;
           background: none;
           border: none;
-          color: var(--pink);
+          color: var(--purple-light);
           font-size: 24px;
         }
 
@@ -602,23 +601,26 @@ function App() {
         }
 
         .eyebrow, .section-number, .contact-label {
-          color: var(--pink);
+          color: var(--purple-light);
           font-size: 10px;
           letter-spacing: 3px;
           font-weight: 600;
         }
 
         .hero h1 {
-          font-family: 'Playfair Display', serif;
+          font-family: 'Space Grotesk', sans-serif;
           font-size: clamp(45px, 6vw, 76px);
           line-height: 1.12;
-          font-weight: 500;
+          font-weight: 700;
+          letter-spacing: -2px;
           margin: 25px 0;
         }
 
         .hero h1 span, .section-heading h2 span {
-          color: var(--pink);
-          font-style: italic;
+          background: linear-gradient(100deg, #a78bfa, #72baff);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
         }
 
         .hero-description {
@@ -642,27 +644,30 @@ function App() {
           padding: 15px 23px;
           font-size: 11px;
           letter-spacing: 1px;
-          border: 1px solid var(--pink);
+          border-radius: 8px;
+          border: 1px solid var(--purple);
           transition: .3s;
         }
 
         .btn-primary {
-          background: var(--pink);
-          color: #160e13;
+          background: linear-gradient(110deg, #7452dc, #a17af8);
+          color: white;
+          border-color: transparent;
+          box-shadow: 0 8px 25px rgba(112,76,211,.22);
         }
 
         .btn-primary:hover {
-          background: var(--pink-light);
+          background: linear-gradient(110deg, #8b6af0, #b49bff);
           transform: translateY(-3px);
         }
 
         .btn-outline {
-          color: var(--pink-light);
+          color: var(--purple-light);
           background: transparent;
         }
 
         .btn-outline:hover {
-          background: var(--pink);
+          background: var(--purple);
           color: var(--bg);
         }
 
@@ -675,9 +680,7 @@ function App() {
           font-size: 11px;
         }
 
-        .hero-socials a:hover {
-          color: var(--pink);
-        }
+        .hero-socials a:hover { color: var(--purple-light); }
 
         .hero-image-wrap {
           max-width: 340px;
@@ -688,7 +691,10 @@ function App() {
 
         .image-frame {
           padding: 12px;
-          border: 1px solid rgba(217,161,184,.4);
+          border: 1px solid rgba(155,122,250,.5);
+          border-radius: 16px;
+          background: linear-gradient(145deg, #18264a, #191532);
+          box-shadow: 0 25px 80px rgba(66,57,140,.18);
           position: relative;
         }
 
@@ -697,6 +703,7 @@ function App() {
           position: absolute;
           inset: -15px 15px 15px -15px;
           border: 1px solid var(--border);
+          border-radius: 16px;
           z-index: 0;
         }
 
@@ -708,14 +715,14 @@ function App() {
           display: block;
           position: relative;
           z-index: 1;
-          filter: saturate(.78);
+          border-radius: 10px;
         }
 
         .image-caption {
           display: flex;
           justify-content: space-between;
           margin-top: 20px;
-          color: var(--pink-muted);
+          color: var(--purple-light);
           font-size: 9px;
           letter-spacing: 1.5px;
         }
@@ -736,7 +743,7 @@ function App() {
         .scroll-line {
           height: 1px;
           width: 70px;
-          background: var(--pink-muted);
+          background: var(--purple);
         }
 
         .section {
@@ -744,15 +751,14 @@ function App() {
           border-top: 1px solid var(--border);
         }
 
-        .section-heading {
-          margin-bottom: 55px;
-        }
+        .section-heading { margin-bottom: 55px; }
 
         .section-heading h2 {
-          font-family: 'Playfair Display', serif;
+          font-family: 'Space Grotesk', sans-serif;
           font-size: clamp(36px, 5vw, 55px);
-          font-weight: 500;
+          font-weight: 600;
           margin-top: 18px;
+          letter-spacing: -1.5px;
         }
 
         .section-heading > p {
@@ -770,7 +776,7 @@ function App() {
         }
 
         .about-label p {
-          color: var(--pink);
+          color: var(--purple-light);
           font-size: 11px;
           letter-spacing: 2px;
           margin-bottom: 12px;
@@ -790,13 +796,13 @@ function App() {
 
         .about-content .about-main {
           color: var(--white);
-          font-family: 'Playfair Display', serif;
-          font-size: 25px;
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 23px;
           line-height: 1.7;
         }
 
         .skills {
-          background: rgba(255,255,255,.012);
+          background: rgba(20,31,59,.35);
         }
 
         .skills-grid {
@@ -812,23 +818,24 @@ function App() {
           border-right: 1px solid var(--border);
           border-bottom: 1px solid var(--border);
           position: relative;
+          background: rgba(17,26,49,.45);
           transition: .3s;
         }
 
         .skill-card:hover {
-          background: var(--surface-light);
+          background: linear-gradient(145deg, #1b2850, #211a45);
           transform: translateY(-4px);
         }
 
         .skill-number {
-          color: var(--pink-muted);
+          color: var(--purple-light);
           font-size: 10px;
         }
 
         .skill-card h3 {
-          font-family: 'Playfair Display', serif;
-          font-size: 19px;
-          font-weight: 500;
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 17px;
+          font-weight: 600;
           margin-top: 35px;
         }
 
@@ -836,12 +843,10 @@ function App() {
           position: absolute;
           right: 20px;
           top: 20px;
-          color: var(--pink);
+          color: var(--purple-light);
         }
 
-        .projects-list {
-          border-top: 1px solid var(--border);
-        }
+        .projects-list { border-top: 1px solid var(--border); }
 
         .project-card {
           display: grid;
@@ -854,26 +859,26 @@ function App() {
         }
 
         .project-card:hover {
-          background: rgba(217,161,184,.035);
+          background: rgba(110,83,200,.07);
           padding-left: 25px;
         }
 
         .project-number {
-          color: var(--pink);
-          font-family: 'Playfair Display', serif;
+          color: var(--purple-light);
+          font-family: 'Space Grotesk', sans-serif;
           font-size: 24px;
         }
 
         .project-type {
-          color: var(--pink-muted);
+          color: var(--purple-light);
           font-size: 9px;
           letter-spacing: 2px;
         }
 
         .project-info h3 {
-          font-family: 'Playfair Display', serif;
+          font-family: 'Space Grotesk', sans-serif;
           font-size: 32px;
-          font-weight: 500;
+          font-weight: 600;
           margin: 12px 0;
         }
 
@@ -894,7 +899,9 @@ function App() {
         .tech-list span {
           padding: 7px 12px;
           border: 1px solid var(--border);
-          color: var(--pink-light);
+          border-radius: 6px;
+          background: rgba(124,92,220,.09);
+          color: var(--purple-light);
           font-size: 10px;
         }
 
@@ -902,35 +909,32 @@ function App() {
           width: 42px;
           height: 42px;
           border: 1px solid var(--border);
+          border-radius: 9px;
           display: grid;
           place-items: center;
-          color: var(--pink);
+          color: var(--purple-light);
           transition: .3s;
         }
 
         .project-link:hover {
-          background: var(--pink);
+          background: var(--purple);
           color: var(--bg);
         }
 
-        .github-more {
-          margin-top: 35px;
-        }
+        .github-more { margin-top: 35px; }
 
         .text-link {
-          color: var(--pink);
+          color: var(--purple-light);
           font-size: 12px;
-          border-bottom: 1px solid var(--pink-muted);
+          border-bottom: 1px solid var(--purple);
           padding-bottom: 8px;
         }
 
         .education {
-          background: rgba(255,255,255,.012);
+          background: rgba(20,31,59,.35);
         }
 
-        .education-list {
-          border-top: 1px solid var(--border);
-        }
+        .education-list { border-top: 1px solid var(--border); }
 
         .education-item {
           display: grid;
@@ -941,26 +945,26 @@ function App() {
         }
 
         .education-year {
-          color: var(--pink);
+          color: var(--purple-light);
           font-size: 10px;
           letter-spacing: 2px;
         }
 
         .education-details > span {
-          color: var(--pink-muted);
+          color: var(--purple-light);
           font-size: 9px;
           letter-spacing: 2px;
         }
 
         .education-details h3 {
-          font-family: 'Playfair Display', serif;
+          font-family: 'Space Grotesk', sans-serif;
           font-size: 25px;
-          font-weight: 500;
+          font-weight: 600;
           margin: 12px 0 7px;
         }
 
         .education-details h4 {
-          color: var(--pink-light);
+          color: var(--purple-light);
           font-size: 13px;
           font-weight: 500;
         }
@@ -979,16 +983,16 @@ function App() {
         }
 
         .contact-info h3 {
-          font-family: 'Playfair Display', serif;
+          font-family: 'Space Grotesk', sans-serif;
           font-size: 35px;
-          font-weight: 500;
+          font-weight: 600;
           line-height: 1.5;
           margin: 25px 0;
         }
 
         .contact-email {
           display: block;
-          color: var(--pink);
+          color: var(--purple-light);
           font-size: 12px;
           margin: 30px 0 20px;
           overflow-wrap: anywhere;
@@ -1006,7 +1010,7 @@ function App() {
         }
 
         .contact-form label {
-          color: var(--pink-light);
+          color: var(--purple-light);
           font-size: 11px;
           margin-top: 10px;
         }
@@ -1016,8 +1020,9 @@ function App() {
           width: 100%;
           padding: 15px;
           color: var(--white);
-          background: var(--surface);
+          background: #101a32;
           border: 1px solid var(--border);
+          border-radius: 8px;
           outline: none;
           resize: vertical;
           font-size: 12px;
@@ -1026,18 +1031,16 @@ function App() {
 
         .contact-form input:focus,
         .contact-form textarea:focus {
-          border-color: var(--pink);
+          border-color: var(--purple);
+          box-shadow: 0 0 0 3px rgba(155,122,250,.08);
         }
 
         .contact-form input::placeholder,
         .contact-form textarea::placeholder {
-          color: #71676d;
+          color: #75809c;
         }
 
-        .submit-btn {
-          margin-top: 12px;
-          border: none;
-        }
+        .submit-btn { margin-top: 12px; border: none; }
 
         .submit-btn:disabled {
           opacity: .6;
@@ -1045,7 +1048,7 @@ function App() {
         }
 
         .form-status {
-          color: var(--pink-light);
+          color: var(--purple-light);
           font-size: 12px;
           line-height: 1.7;
         }
@@ -1059,18 +1062,14 @@ function App() {
           gap: 20px;
         }
 
-        .footer-logo {
-          font-size: 27px;
-        }
+        .footer-logo { font-size: 27px; }
 
         .footer p, .back-top {
           color: var(--muted);
           font-size: 10px;
         }
 
-        .back-top {
-          letter-spacing: 1px;
-        }
+        .back-top { letter-spacing: 1px; }
 
         .reveal {
           opacity: 0;
@@ -1084,37 +1083,20 @@ function App() {
         }
 
         @media (max-width: 900px) {
-          .header {
-            padding: 0 6%;
-          }
-
-          .nav {
-            gap: 15px;
-          }
-
+          .header { padding: 0 6%; }
+          .nav { gap: 15px; }
           .hero {
             padding-left: 8%;
             padding-right: 8%;
             gap: 35px;
           }
-
-          .section {
-            padding: 90px 8%;
-          }
-
-          .skills-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-
-          .contact-grid {
-            gap: 40px;
-          }
+          .section { padding: 90px 8%; }
+          .skills-grid { grid-template-columns: repeat(2, 1fr); }
+          .contact-grid { gap: 40px; }
         }
 
         @media (max-width: 650px) {
-          .header {
-            height: 70px;
-          }
+          .header { height: 70px; }
 
           .menu-toggle {
             display: block;
@@ -1122,9 +1104,7 @@ function App() {
             margin-right: 20px;
           }
 
-          .header-link {
-            padding: 9px 12px;
-          }
+          .header-link { padding: 9px 12px; }
 
           .nav {
             position: absolute;
@@ -1132,7 +1112,7 @@ function App() {
             left: 0;
             right: 0;
             padding: 25px 7%;
-            background: #100d11;
+            background: #0c1429;
             border-bottom: 1px solid var(--border);
             display: none;
             flex-direction: column;
@@ -1140,13 +1120,8 @@ function App() {
             gap: 22px;
           }
 
-          .nav.active {
-            display: flex;
-          }
-
-          .nav a {
-            font-size: 13px;
-          }
+          .nav.active { display: flex; }
+          .nav a { font-size: 13px; }
 
           .hero {
             grid-template-columns: 1fr;
@@ -1154,43 +1129,25 @@ function App() {
             gap: 60px;
           }
 
-          .hero h1 {
-            font-size: 48px;
-          }
-
-          .hero-image-wrap {
-            max-width: 290px;
-          }
-
-          .profile-image {
-            height: 360px;
-          }
+          .hero h1 { font-size: 48px; }
+          .hero-image-wrap { max-width: 290px; }
+          .profile-image { height: 360px; }
 
           .hero-bottom {
             left: 7%;
             right: 7%;
           }
 
-          .section {
-            padding: 75px 7%;
-          }
-
-          .section-heading {
-            margin-bottom: 38px;
-          }
+          .section { padding: 75px 7%; }
+          .section-heading { margin-bottom: 38px; }
 
           .about-grid {
             grid-template-columns: 1fr;
             gap: 30px;
           }
 
-          .about-content .about-main {
-            font-size: 21px;
-          }
-
-          .skills-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
+          .about-content .about-main { font-size: 21px; }
+          .skills-grid { grid-template-columns: repeat(2, 1fr); }
 
           .skill-card {
             min-height: 125px;
@@ -1208,13 +1165,8 @@ function App() {
             padding: 30px 5px;
           }
 
-          .project-info h3 {
-            font-size: 26px;
-          }
-
-          .project-info p {
-            font-size: 12px;
-          }
+          .project-info h3 { font-size: 26px; }
+          .project-info p { font-size: 12px; }
 
           .project-link {
             width: 34px;
