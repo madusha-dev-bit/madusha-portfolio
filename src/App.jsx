@@ -2,56 +2,79 @@
 import React, { useState } from "react";
 
 const ENDPOINT = "https://formsubmit.app/f/a9fkpyuhes";
-const PHOTO = "https://raw.githubusercontent.com/madusha-dev-bit/madusha-portfolio/main/Madusha-Portfolio-Photo-1.png";
+const PHOTO =
+  "https://raw.githubusercontent.com/madusha-dev-bit/madusha-portfolio/main/Madusha-Portfolio-Photo-1.png";
+
+const GITHUB = "https://github.com/madusha-dev-bit";
+const REPOSITORY = "https://github.com/madusha-dev-bit/madusha-portfolio";
 
 const skills = [
-  "HTML & CSS", "JavaScript", "React", "Python",
-  "Database", "Git & GitHub", "UI Design", "Fashion Design"
+  "HTML & CSS",
+  "JavaScript",
+  "React",
+  "Python",
+  "Firebase",
+  "Database",
+  "Git & GitHub",
+  "UI Design",
+  "Fashion Design",
 ];
 
 const projects = [
   {
     number: "01",
     name: "QueueSmart",
-    type: "SMART QUEUE MANAGEMENT",
-    description: "A digital queue management system designed to improve customer flow and reduce waiting time.",
-    tags: ["React", "Firebase", "JavaScript"]
+    category: "SMART QUEUE MANAGEMENT",
+    description:
+      "A digital queue management system designed to improve queue handling and provide a more organized service experience.",
+    tags: ["React", "Firebase", "JavaScript"],
+    icon: "⌁",
+    github: "https://github.com/madusha-dev-bit",
   },
   {
     number: "02",
     name: "DocuVault",
-    type: "DOCUMENT MANAGEMENT",
-    description: "A simple document management application to organize and manage important digital documents.",
-    tags: ["HTML", "CSS", "JavaScript"]
+    category: "DOCUMENT MANAGEMENT",
+    description:
+      "A document management application that helps users organize and manage important digital documents.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    icon: "▤",
+    github: "https://github.com/madusha-dev-bit",
   },
   {
     number: "03",
     name: "UniLMS",
-    type: "UNIVERSITY LEARNING SYSTEM",
-    description: "A university learning management platform for students, academic resources and administration.",
-    tags: ["Firebase", "JavaScript", "Database"]
-  }
+    category: "UNIVERSITY LEARNING SYSTEM",
+    description:
+      "A university learning management system concept with student access, learning resources and academic management features.",
+    tags: ["Firebase", "JavaScript", "Database"],
+    icon: "⌂",
+    github: "https://github.com/madusha-dev-bit",
+  },
 ];
 
 const education = [
   {
-    year: "UNDERGRADUATE",
-    title: "University of Colombo",
-    subtitle: "Bachelor of Information Technology",
-    description: "Undergraduate studies in Information Technology."
+    date: "UNDERGRADUATE",
+    place: "University of Colombo",
+    course: "Bachelor of Information Technology",
+    detail:
+      "Undergraduate studies focused on information technology, software development and computing.",
   },
   {
-    year: "CERTIFICATE",
-    title: "University of Moratuwa",
-    subtitle: "Python for Beginners",
-    description: "Certificate course in Python programming."
+    date: "CERTIFICATE",
+    place: "University of Moratuwa",
+    course: "Python for Beginners",
+    detail:
+      "Completed a beginner-level certificate course in Python programming.",
   },
   {
-    year: "DIPLOMA",
-    title: "Alison",
-    subtitle: "Diploma in Fashion Design",
-    description: "Completed diploma in Fashion Design."
-  }
+    date: "DIPLOMA",
+    place: "Alison",
+    course: "Diploma in Fashion Design",
+    detail:
+      "Completed a diploma covering fashion design and creative design concepts.",
+  },
 ];
 
 function App() {
@@ -59,794 +82,1457 @@ function App() {
   const [formStatus, setFormStatus] = useState("");
   const [sending, setSending] = useState(false);
 
-  const navItems = ["Home", "About", "Skills", "Projects", "Education", "Contact"];
+  const navItems = [
+    "Home",
+    "About",
+    "Skills",
+    "Projects",
+    "Education",
+    "Contact",
+  ];
 
-  async function handleSubmit(e) {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setSending(true);
     setFormStatus("");
 
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
     try {
+      const formData = new FormData(event.currentTarget);
+
       const response = await fetch(ENDPOINT, {
         method: "POST",
-        body: data,
-        headers: { Accept: "application/json" }
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
       });
 
       if (response.ok) {
-        setFormStatus("Thank you! Your message has been sent.");
-        form.reset();
+        setFormStatus("Thank you! Your message has been sent successfully.");
+        event.currentTarget.reset();
       } else {
-        setFormStatus("Message could not be sent. Please try again.");
+        setFormStatus("Unable to send your message. Please try again.");
       }
-    } catch {
-      setFormStatus("Connection error. Please try again.");
+    } catch (error) {
+      setFormStatus("Something went wrong. Please try again later.");
     } finally {
       setSending(false);
     }
-  }
+  };
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="portfolio">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
         :root {
-          font-family: 'DM Sans', sans-serif;
-          color: #f5f1ff;
-          background: #080b24;
-          font-synthesis: none;
-          text-rendering: optimizeLegibility;
+          --bg: #090b16;
+          --surface: #111426;
+          --surface2: #171b31;
+          --purple: #a78bfa;
+          --pink: #e8b4c8;
+          --white: #f8f7ff;
+          --muted: #a4a8bc;
+          --line: rgba(255,255,255,.09);
         }
 
-        * { box-sizing: border-box; }
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
 
         html {
           scroll-behavior: smooth;
-          scroll-padding-top: 85px;
+          scroll-padding-top: 90px;
         }
 
         body {
-          margin: 0;
-          min-width: 320px;
-          background: #080b24;
+          background: var(--bg);
+          color: var(--white);
+          font-family: 'DM Sans', sans-serif;
+          overflow-x: hidden;
         }
 
-        button, input, textarea { font: inherit; }
+        button, input, textarea {
+          font: inherit;
+        }
+
+        button, a {
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        button {
+          cursor: pointer;
+        }
 
         .portfolio {
+          position: relative;
           min-height: 100vh;
           overflow: hidden;
-          position: relative;
           background:
-            radial-gradient(ellipse at 12% 12%, rgba(103, 76, 190, .20), transparent 35%),
-            radial-gradient(ellipse at 90% 45%, rgba(211, 119, 184, .12), transparent 32%),
-            #080b24;
+            radial-gradient(ellipse at 15% 8%, rgba(113,75,190,.14), transparent 35%),
+            radial-gradient(ellipse at 90% 48%, rgba(92,65,145,.10), transparent 35%),
+            var(--bg);
         }
 
-        .portfolio::before {
-          content: "";
-          position: fixed;
-          inset: 0;
-          pointer-events: none;
-          opacity: .13;
-          background-image: radial-gradient(#fff 1px, transparent 1px);
-          background-size: 42px 42px;
-          z-index: 0;
+        .container {
+          width: min(1120px, 90%);
+          margin: auto;
         }
 
         .site-header {
           position: sticky;
           top: 0;
-          z-index: 20;
-          background: rgba(8, 11, 36, .88);
+          z-index: 100;
+          background: rgba(9,11,22,.88);
           backdrop-filter: blur(18px);
-          border-bottom: 1px solid rgba(255,255,255,.09);
+          border-bottom: 1px solid var(--line);
         }
 
-        .nav-wrap {
-          max-width: 1160px;
-          margin: auto;
-          padding: 16px 24px;
+        .nav {
+          min-height: 76px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 20px;
+          gap: 25px;
         }
 
         .brand {
-          color: #fff;
-          text-decoration: none;
-          font-family: 'Playfair Display', serif;
-          font-size: 25px;
-          font-weight: 700;
+          font-family: 'Manrope', sans-serif;
+          font-size: 19px;
+          font-weight: 800;
+          letter-spacing: -.8px;
+          white-space: nowrap;
         }
 
-        .brand span { color: #e9a8d2; }
+        .brand span {
+          color: var(--purple);
+        }
 
         .nav-links {
           display: flex;
           align-items: center;
-          gap: 23px;
+          gap: 27px;
         }
 
         .nav-links a {
-          color: #c7c4db;
-          text-decoration: none;
+          color: var(--muted);
           font-size: 12px;
+          font-weight: 600;
           transition: .25s;
         }
 
-        .nav-links a:hover { color: #f2b7df; }
+        .nav-links a:hover {
+          color: var(--pink);
+        }
 
-        .menu-button {
+        .nav-contact {
+          border: 1px solid rgba(167,139,250,.55);
+          border-radius: 8px;
+          padding: 10px 16px;
+          color: var(--white) !important;
+        }
+
+        .menu-toggle {
           display: none;
+          border: 1px solid var(--line);
+          background: var(--surface);
           color: white;
-          background: transparent;
-          border: 1px solid #494267;
-          border-radius: 9px;
+          border-radius: 8px;
           padding: 8px 12px;
           font-size: 20px;
         }
 
+        section {
+          position: relative;
+          padding: 105px 0;
+        }
+
         .hero {
-          min-height: 660px;
-          max-width: 1160px;
-          margin: auto;
-          padding: 95px 24px 80px;
+          min-height: 670px;
+          display: flex;
+          align-items: center;
+          padding: 85px 0;
+        }
+
+        .hero-grid {
           display: grid;
           grid-template-columns: 1.2fr .8fr;
           align-items: center;
-          gap: 50px;
-          position: relative;
-          z-index: 1;
+          gap: 65px;
         }
 
         .eyebrow {
-          color: #e9a8d2;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          color: var(--pink);
           font-size: 11px;
-          letter-spacing: 4px;
-          font-weight: 700;
+          font-weight: 800;
+          letter-spacing: 2.5px;
           text-transform: uppercase;
+          margin-bottom: 22px;
+        }
+
+        .eyebrow::before {
+          content: "";
+          width: 27px;
+          height: 1px;
+          background: var(--pink);
         }
 
         .hero h1 {
-          font-family: 'Playfair Display', serif;
-          font-size: clamp(52px, 8vw, 90px);
-          line-height: 1.04;
-          margin: 22px 0;
-          letter-spacing: -2px;
+          font-family: 'Manrope', sans-serif;
+          font-size: clamp(43px, 6vw, 76px);
+          line-height: 1.08;
+          letter-spacing: -3px;
+          font-weight: 800;
+          margin-bottom: 18px;
         }
 
         .hero h1 span {
-          display: block;
-          color: #e9a8d2;
+          color: var(--purple);
+        }
+
+        .hero-role {
+          color: var(--pink);
+          font-size: clamp(15px, 2vw, 19px);
+          font-weight: 600;
+          line-height: 1.6;
+          margin-bottom: 18px;
         }
 
         .hero-description {
-          max-width: 520px;
-          color: #b9b7ce;
-          font-size: 16px;
-          line-height: 1.9;
+          max-width: 560px;
+          color: var(--muted);
+          font-size: 14px;
+          line-height: 2;
+          margin-bottom: 30px;
         }
 
-        .hero-actions {
+        .hero-buttons {
           display: flex;
           flex-wrap: wrap;
-          gap: 14px;
-          margin-top: 32px;
+          gap: 13px;
         }
 
         .btn {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          padding: 13px 23px;
-          border-radius: 30px;
-          text-decoration: none;
-          font-size: 13px;
-          font-weight: 700;
-          transition: .25s;
+          gap: 9px;
+          padding: 13px 20px;
+          border-radius: 8px;
+          font-size: 12px;
+          font-weight: 800;
+          transition: .25s ease;
+          border: 1px solid transparent;
         }
 
         .btn-primary {
-          color: #171025;
-          background: linear-gradient(120deg, #efb5d9, #b9a4ff);
-          box-shadow: 0 8px 28px rgba(204, 145, 215, .19);
+          color: #0b0b17;
+          background: linear-gradient(120deg, #c4a9ff, #e8b4c8);
+        }
+
+        .btn-primary:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 10px 30px rgba(167,139,250,.2);
         }
 
         .btn-outline {
-          color: #f3d7eb;
-          border: 1px solid #88729f;
+          border-color: var(--line);
+          color: var(--white);
+          background: rgba(255,255,255,.025);
         }
 
-        .btn:hover { transform: translateY(-3px); }
+        .btn-outline:hover {
+          border-color: var(--purple);
+          color: var(--pink);
+          transform: translateY(-3px);
+        }
 
-        .photo-area {
+        .hero-photo-area {
           display: flex;
           justify-content: center;
+          align-items: center;
           position: relative;
+        }
+
+        .photo-glow {
+          position: absolute;
+          width: 270px;
+          height: 270px;
+          border-radius: 50%;
+          background: rgba(142,108,220,.18);
+          filter: blur(55px);
         }
 
         .photo-frame {
-          width: min(340px, 80vw);
-          height: 420px;
-          padding: 9px;
-          border-radius: 180px 180px 35px 35px;
-          background: linear-gradient(145deg, #efb5d9, #9d83e8, #554a91);
-          box-shadow: 0 20px 75px rgba(170, 119, 211, .22);
-          animation: floatPhoto 5s ease-in-out infinite;
+          position: relative;
+          width: 210px;
+          height: 210px;
+          padding: 6px;
+          border-radius: 50%;
+          background: linear-gradient(140deg, var(--purple), var(--pink), #6e5aa7);
+          box-shadow: 0 0 0 12px rgba(167,139,250,.045),
+                      0 22px 65px rgba(0,0,0,.4);
+          animation: photoFloat 5s ease-in-out infinite;
         }
 
         .photo-frame img {
+          display: block;
           width: 100%;
           height: 100%;
+          border-radius: 50%;
           object-fit: cover;
-          object-position: center top;
-          border-radius: 175px 175px 28px 28px;
-          display: block;
-          background: #211b3d;
+          object-position: center 25%;
+          border: 3px solid var(--bg);
         }
 
         .photo-caption {
-          position: absolute;
-          bottom: 22px;
-          right: -12px;
-          padding: 13px 19px;
-          border: 1px solid rgba(255,255,255,.15);
-          border-radius: 14px;
-          background: rgba(25, 20, 54, .92);
-          color: #f1c3e0;
-          font-size: 12px;
-          box-shadow: 0 10px 30px #0005;
+          text-align: center;
+          color: var(--muted);
+          font-size: 11px;
+          margin-top: 25px;
+          letter-spacing: 1px;
         }
 
-        @keyframes floatPhoto {
+        @keyframes photoFloat {
           0%,100% { transform: translateY(0); }
-          50% { transform: translateY(-12px); }
+          50% { transform: translateY(-10px); }
         }
 
-        .floating {
-          position: fixed;
-          pointer-events: none;
-          z-index: 2;
-          opacity: .7;
-          animation: drift linear infinite;
+        .hero-status {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 25px;
+          color: var(--muted);
+          font-size: 11px;
         }
 
-        .butterfly { font-size: 23px; }
-        .flower { font-size: 19px; }
-        .sparkle { font-size: 17px; color: #f5c8e7; }
-
-        @keyframes drift {
-          0% { transform: translateY(110vh) rotate(0deg); }
-          100% { transform: translateY(-15vh) rotate(360deg); }
-        }
-
-        .floating:nth-child(1) { left: 5%; animation-duration: 19s; }
-        .floating:nth-child(2) { left: 20%; animation-duration: 24s; animation-delay: -8s; }
-        .floating:nth-child(3) { left: 42%; animation-duration: 21s; animation-delay: -4s; }
-        .floating:nth-child(4) { left: 68%; animation-duration: 26s; animation-delay: -12s; }
-        .floating:nth-child(5) { left: 88%; animation-duration: 20s; animation-delay: -5s; }
-        .floating:nth-child(6) { left: 56%; animation-duration: 23s; animation-delay: -15s; }
-
-        .section {
-          max-width: 1160px;
-          margin: auto;
-          padding: 90px 24px;
-          position: relative;
-          z-index: 1;
+        .status-dot {
+          width: 8px;
+          height: 8px;
+          background: #75d6a2;
+          border-radius: 50%;
+          box-shadow: 0 0 12px rgba(117,214,162,.6);
         }
 
         .section-heading {
-          text-align: center;
-          margin-bottom: 48px;
+          margin-bottom: 45px;
+        }
+
+        .section-label {
+          color: var(--pink);
+          font-size: 11px;
+          letter-spacing: 2.5px;
+          font-weight: 800;
+          margin-bottom: 13px;
+          text-transform: uppercase;
         }
 
         .section-heading h2 {
-          font-family: 'Playfair Display', serif;
-          font-size: clamp(35px, 5vw, 49px);
-          margin: 12px 0;
+          font-family: 'Manrope', sans-serif;
+          font-size: clamp(29px, 4vw, 43px);
+          letter-spacing: -1.5px;
+          line-height: 1.2;
         }
 
-        .section-heading p {
-          color: #aaa7c2;
-          font-size: 14px;
+        .section-heading h2 span {
+          color: var(--purple);
         }
 
-        .accent { color: #e9a8d2; }
-
-        .about-card {
-          max-width: 850px;
-          margin: auto;
-          padding: 38px;
-          border: 1px solid rgba(221, 180, 233, .2);
-          border-radius: 24px;
-          background: linear-gradient(135deg, rgba(40, 34, 78, .8), rgba(22, 21, 54, .8));
-          box-shadow: 0 20px 60px #0002;
+        .section-description {
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 1.9;
+          max-width: 610px;
+          margin-top: 15px;
         }
 
-        .about-card p {
-          color: #c5c1d8;
-          line-height: 2;
-          font-size: 15px;
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1.2fr .8fr;
+          gap: 25px;
         }
 
-        .about-highlight {
-          color: #efb5d9;
-          font-weight: 700;
+        .panel {
+          background: linear-gradient(145deg, rgba(23,27,49,.95), rgba(14,17,32,.95));
+          border: 1px solid var(--line);
+          border-radius: 15px;
+          padding: 30px;
+        }
+
+        .about-text {
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 2.1;
+        }
+
+        .about-text strong {
+          color: var(--white);
+        }
+
+        .about-highlights {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          margin-top: 25px;
+        }
+
+        .highlight {
+          border: 1px solid var(--line);
+          background: rgba(255,255,255,.025);
+          border-radius: 10px;
+          padding: 17px;
+        }
+
+        .highlight strong {
+          display: block;
+          color: var(--purple);
+          font-family: 'Manrope', sans-serif;
+          font-size: 16px;
+          margin-bottom: 5px;
+        }
+
+        .highlight span {
+          color: var(--muted);
+          font-size: 10px;
+          line-height: 1.5;
+        }
+
+        .about-side h3 {
+          font-size: 16px;
+          margin-bottom: 20px;
+        }
+
+        .detail-row {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--line);
+          font-size: 11px;
+        }
+
+        .detail-row:last-child {
+          border-bottom: 0;
+        }
+
+        .detail-row span:first-child {
+          color: var(--muted);
+        }
+
+        .detail-row span:last-child {
+          color: var(--pink);
+          text-align: right;
+          font-weight: 600;
         }
 
         .skills-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 15px;
         }
 
-        .skill {
-          text-align: center;
-          padding: 24px 12px;
-          border-radius: 16px;
-          color: #e8d9f2;
-          font-size: 13px;
-          background: rgba(39, 34, 77, .72);
-          border: 1px solid rgba(202, 159, 225, .16);
+        .skill-card {
+          background: var(--surface);
+          border: 1px solid var(--line);
+          border-radius: 11px;
+          padding: 21px;
           transition: .25s;
         }
 
-        .skill:hover {
-          transform: translateY(-6px);
-          border-color: #e9a8d2;
-          background: rgba(91, 62, 119, .5);
+        .skill-card:hover {
+          transform: translateY(-5px);
+          border-color: rgba(167,139,250,.6);
+          background: var(--surface2);
         }
 
         .skill-icon {
-          display: block;
-          font-size: 25px;
-          margin-bottom: 12px;
+          color: var(--purple);
+          font-size: 20px;
+          margin-bottom: 13px;
+        }
+
+        .skill-card h3 {
+          font-size: 13px;
+          font-weight: 700;
+        }
+
+        .skill-note {
+          color: var(--muted);
+          font-size: 10px;
+          margin-top: 7px;
         }
 
         .projects-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
+          gap: 17px;
         }
 
         .project-card {
-          padding: 27px;
-          min-height: 300px;
-          border-radius: 20px;
-          background: linear-gradient(145deg, #211d47, #15162f);
-          border: 1px solid rgba(224, 170, 225, .18);
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          min-height: 310px;
+          padding: 25px;
+          border-radius: 13px;
+          background: linear-gradient(150deg, #171b31, #101323);
+          border: 1px solid var(--line);
           transition: .3s;
         }
 
         .project-card:hover {
-          transform: translateY(-8px);
-          border-color: #dba5dc;
-          box-shadow: 0 18px 40px #0004;
+          transform: translateY(-7px);
+          border-color: rgba(167,139,250,.55);
+          box-shadow: 0 20px 45px rgba(0,0,0,.2);
+        }
+
+        .project-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 26px;
         }
 
         .project-number {
-          color: #e9a8d2;
-          font-family: 'Playfair Display', serif;
-          font-size: 34px;
+          color: var(--pink);
+          font-size: 11px;
+          letter-spacing: 2px;
+          font-weight: 800;
         }
 
-        .project-type {
-          margin-top: 20px;
-          color: #b7a4d9;
+        .project-icon {
+          width: 42px;
+          height: 42px;
+          display: grid;
+          place-items: center;
+          border-radius: 10px;
+          background: rgba(167,139,250,.12);
+          color: var(--purple);
+          font-size: 23px;
+        }
+
+        .project-category {
+          color: var(--pink);
           font-size: 9px;
-          letter-spacing: 2px;
+          font-weight: 800;
+          letter-spacing: 1.5px;
+          margin-bottom: 10px;
         }
 
         .project-card h3 {
-          font-family: 'Playfair Display', serif;
-          font-size: 25px;
-          margin: 9px 0;
+          font-family: 'Manrope', sans-serif;
+          font-size: 21px;
+          margin-bottom: 13px;
         }
 
         .project-card p {
-          color: #b9b6cf;
-          font-size: 13px;
-          line-height: 1.8;
+          color: var(--muted);
+          font-size: 11px;
+          line-height: 1.9;
+          flex: 1;
         }
 
         .tags {
           display: flex;
           flex-wrap: wrap;
           gap: 7px;
-          margin-top: 20px;
+          margin-top: 22px;
         }
 
-        .tags span {
-          font-size: 10px;
+        .tag {
+          color: #c9b9ef;
+          font-size: 9px;
           padding: 6px 9px;
-          border-radius: 20px;
-          color: #f1c3e0;
-          background: #4a3564;
+          background: rgba(167,139,250,.09);
+          border: 1px solid rgba(167,139,250,.14);
+          border-radius: 5px;
+        }
+
+        .project-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          margin-top: 19px;
+          color: var(--pink);
+          font-size: 11px;
+          font-weight: 700;
+        }
+
+        .project-link:hover {
+          color: var(--white);
         }
 
         .education-list {
-          max-width: 800px;
-          margin: auto;
           display: grid;
-          gap: 17px;
+          gap: 16px;
+          max-width: 850px;
         }
 
         .education-card {
           display: grid;
-          grid-template-columns: 135px 1fr;
+          grid-template-columns: 130px 1fr;
           gap: 20px;
           padding: 25px;
-          border-radius: 17px;
-          background: rgba(35, 31, 70, .75);
-          border: 1px solid rgba(221, 180, 233, .16);
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          background: var(--surface);
+          transition: .25s;
         }
 
-        .education-year {
-          color: #e9a8d2;
+        .education-card:hover {
+          border-color: rgba(167,139,250,.5);
+          transform: translateX(4px);
+        }
+
+        .education-date {
+          color: var(--pink);
           font-size: 10px;
-          letter-spacing: 1.5px;
-          font-weight: 700;
+          font-weight: 800;
+          letter-spacing: 1px;
+          padding-top: 4px;
         }
 
         .education-card h3 {
-          margin: 0 0 7px;
-          font-family: 'Playfair Display', serif;
-          font-size: 21px;
+          font-size: 15px;
+          margin-bottom: 6px;
         }
 
-        .education-card strong {
-          color: #c7a9e6;
-          font-size: 13px;
+        .education-card h4 {
+          color: var(--purple);
+          font-size: 12px;
+          font-weight: 600;
+          margin-bottom: 9px;
         }
 
         .education-card p {
-          color: #aaa7c2;
-          font-size: 12px;
-          line-height: 1.7;
+          color: var(--muted);
+          font-size: 11px;
+          line-height: 1.8;
         }
 
-        .contact-wrap {
+        .contact-grid {
           display: grid;
           grid-template-columns: .8fr 1.2fr;
-          gap: 35px;
-          align-items: start;
-        }
-
-        .contact-info, .contact-form {
-          padding: 30px;
-          border-radius: 20px;
-          background: rgba(35, 31, 70, .75);
-          border: 1px solid rgba(221, 180, 233, .17);
+          gap: 30px;
         }
 
         .contact-info h3 {
-          font-family: 'Playfair Display', serif;
-          font-size: 27px;
+          font-size: 20px;
+          margin-bottom: 13px;
         }
 
-        .contact-info p {
-          color: #b9b6cf;
-          font-size: 13px;
-          line-height: 1.9;
-        }
-
-        .contact-label {
-          display: block;
-          color: #e9a8d2;
-          font-size: 11px;
-          margin-top: 23px;
-          letter-spacing: 1px;
-        }
-
-        .contact-form label {
-          display: block;
-          color: #d9cde8;
+        .contact-info > p {
+          color: var(--muted);
           font-size: 12px;
-          margin-bottom: 8px;
+          line-height: 1.9;
+          margin-bottom: 25px;
         }
 
-        .contact-form input, .contact-form textarea {
+        .contact-item {
+          display: flex;
+          align-items: center;
+          gap: 13px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .contact-icon {
+          width: 37px;
+          height: 37px;
+          display: grid;
+          place-items: center;
+          background: rgba(167,139,250,.12);
+          color: var(--purple);
+          border-radius: 9px;
+        }
+
+        .contact-item small {
+          display: block;
+          color: var(--muted);
+          font-size: 9px;
+          margin-bottom: 4px;
+        }
+
+        .contact-item strong {
+          font-size: 11px;
+        }
+
+        .contact-form {
+          display: grid;
+          gap: 14px;
+        }
+
+        .form-group {
+          display: grid;
+          gap: 7px;
+        }
+
+        .form-group label {
+          color: #d7d5e4;
+          font-size: 11px;
+          font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
           width: 100%;
-          margin-bottom: 17px;
           padding: 13px 14px;
-          border: 1px solid #51456f;
-          border-radius: 10px;
-          background: #11132f;
-          color: white;
+          border: 1px solid var(--line);
+          border-radius: 8px;
           outline: none;
+          color: var(--white);
+          background: #0c1020;
+          font-size: 12px;
+          transition: .2s;
         }
 
-        .contact-form input:focus, .contact-form textarea:focus {
-          border-color: #e9a8d2;
+        .form-group input:focus,
+        .form-group textarea:focus {
+          border-color: var(--purple);
+          box-shadow: 0 0 0 3px rgba(167,139,250,.08);
         }
 
-        .contact-form textarea {
+        .form-group textarea {
           min-height: 125px;
           resize: vertical;
         }
 
-        .submit-button {
-          border: 0;
-          cursor: pointer;
-          width: 100%;
-        }
-
         .form-status {
-          color: #efb5d9;
-          font-size: 12px;
-          margin-top: 15px;
+          color: var(--pink);
+          font-size: 11px;
+          line-height: 1.6;
         }
 
-        footer {
-          position: relative;
-          z-index: 1;
-          text-align: center;
-          padding: 30px 20px;
-          border-top: 1px solid rgba(255,255,255,.09);
-          color: #9692ad;
-          font-size: 12px;
+        .footer {
+          border-top: 1px solid var(--line);
+          padding: 35px 0;
+          background: rgba(7,9,18,.6);
         }
 
-        footer span { color: #e9a8d2; }
-
-        @media (max-width: 800px) {
-          .hero {
-            grid-template-columns: 1fr;
-            text-align: center;
-            padding-top: 65px;
-            gap: 55px;
-          }
-
-          .hero-description { margin: auto; }
-          .hero-actions { justify-content: center; }
-          .photo-area { grid-row: 1; }
-          .photo-frame { height: 350px; width: 275px; }
-          .photo-caption { right: 5%; }
-          .projects-grid { grid-template-columns: 1fr 1fr; }
-          .contact-wrap { grid-template-columns: 1fr; }
+        .footer-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
         }
 
-        @media (max-width: 600px) {
-          .nav-wrap { padding: 14px 18px; }
-          .menu-button { display: block; }
+        .footer-brand {
+          font-family: 'Manrope', sans-serif;
+          font-size: 15px;
+          font-weight: 800;
+        }
+
+        .footer p {
+          color: var(--muted);
+          font-size: 10px;
+          line-height: 1.8;
+        }
+
+        .footer-links {
+          display: flex;
+          gap: 18px;
+        }
+
+        .footer-links a {
+          color: var(--muted);
+          font-size: 11px;
+        }
+
+        .footer-links a:hover {
+          color: var(--pink);
+        }
+
+        .back-top {
+          position: fixed;
+          z-index: 80;
+          right: 20px;
+          bottom: 20px;
+          width: 42px;
+          height: 42px;
+          display: grid;
+          place-items: center;
+          border: 1px solid rgba(167,139,250,.4);
+          border-radius: 10px;
+          color: var(--white);
+          background: #171b31;
+          font-size: 19px;
+          transition: .2s;
+        }
+
+        .back-top:hover {
+          background: #282044;
+          transform: translateY(-3px);
+        }
+
+        .floating-decoration {
+          position: absolute;
+          z-index: 0;
+          pointer-events: none;
+          color: var(--pink);
+          opacity: .28;
+          animation: floatDecoration 12s ease-in-out infinite;
+        }
+
+        .decoration-one {
+          top: 16%;
+          left: 4%;
+          font-size: 20px;
+        }
+
+        .decoration-two {
+          top: 55%;
+          right: 5%;
+          font-size: 17px;
+          animation-delay: 2s;
+        }
+
+        .decoration-three {
+          top: 85%;
+          left: 8%;
+          font-size: 15px;
+          animation-delay: 4s;
+        }
+
+        @keyframes floatDecoration {
+          0%,100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(-24px) rotate(12deg); }
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+          outline: 2px solid var(--pink);
+          outline-offset: 4px;
+        }
+
+        @media (max-width: 850px) {
+          .nav-links { gap: 15px; }
+          .nav-links a { font-size: 10px; }
+          .hero-grid { gap: 30px; }
+          .projects-grid { grid-template-columns: repeat(2, 1fr); }
+          .skills-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 650px) {
+          section { padding: 75px 0; }
+          .nav { min-height: 66px; }
+          .menu-toggle { display: block; }
 
           .nav-links {
             display: none;
             position: absolute;
-            top: 62px;
-            left: 12px;
-            right: 12px;
-            padding: 20px;
-            border: 1px solid #51456f;
-            border-radius: 15px;
-            background: #11132f;
+            top: 66px;
+            left: 0;
+            right: 0;
+            padding: 20px 5%;
+            background: #101323;
+            border-bottom: 1px solid var(--line);
             flex-direction: column;
             align-items: stretch;
             gap: 0;
           }
 
           .nav-links.open { display: flex; }
-          .nav-links a { padding: 12px; font-size: 14px; }
-          .hero { min-height: auto; padding: 55px 20px 65px; }
-          .hero h1 { font-size: 57px; }
-          .hero-description { font-size: 14px; }
-          .section { padding: 68px 19px; }
-          .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+
+          .nav-links a {
+            font-size: 12px;
+            padding: 13px 5px;
+            border-bottom: 1px solid var(--line);
+          }
+
+          .nav-contact {
+            margin-top: 10px;
+            text-align: center;
+          }
+
+          .hero {
+            min-height: auto;
+            padding: 65px 0 75px;
+          }
+
+          .hero-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 45px;
+          }
+
+          .hero-copy { order: 2; }
+          .hero-photo-area { order: 1; }
+
+          .hero h1 {
+            font-size: clamp(40px, 12vw, 59px);
+            letter-spacing: -2px;
+          }
+
+          .hero-description { margin-left: auto; margin-right: auto; }
+          .hero-buttons { justify-content: center; }
+          .eyebrow { justify-content: center; }
+          .hero-status { justify-content: center; }
+
+          .photo-frame {
+            width: 175px;
+            height: 175px;
+          }
+
+          .photo-glow {
+            width: 220px;
+            height: 220px;
+          }
+
+          .about-grid,
+          .contact-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .skills-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+          }
+
+          .skill-card { padding: 16px; }
+
           .projects-grid { grid-template-columns: 1fr; }
-          .project-card { min-height: auto; }
-          .about-card { padding: 24px; }
-          .education-card { grid-template-columns: 1fr; gap: 10px; padding: 21px; }
-          .contact-info, .contact-form { padding: 23px; }
-          .photo-frame { width: 250px; height: 325px; }
+          .project-card { min-height: 275px; }
+
+          .education-card {
+            grid-template-columns: 1fr;
+            gap: 9px;
+            padding: 21px;
+          }
+
+          .education-date { margin-bottom: 3px; }
+
+          .panel { padding: 22px; }
+          .section-heading { margin-bottom: 30px; }
+          .footer-inner { flex-direction: column; text-align: center; }
+          .footer-links { justify-content: center; }
+        }
+
+        @media (max-width: 360px) {
+          .skills-grid { grid-template-columns: 1fr 1fr; }
+          .hero-buttons .btn { width: 100%; }
+          .about-highlights { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            scroll-behavior: auto !important;
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+          }
+        }
+
+        @media print {
+          body, .portfolio {
+            background: white !important;
+            color: #111 !important;
+          }
+
+          .site-header, .back-top, .hero-buttons,
+          .contact-form, .floating-decoration {
+            display: none !important;
+          }
+
+          section { padding: 25px 0; }
+          .panel, .project-card, .skill-card,
+          .education-card {
+            background: white !important;
+            color: #111 !important;
+            border: 1px solid #ddd !important;
+            break-inside: avoid;
+          }
+
+          p, .about-text, .section-description,
+          .project-card p, .education-card p,
+          .detail-row span:first-child {
+            color: #444 !important;
+          }
+
+          .hero-grid, .about-grid, .contact-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+
+          a { color: #333 !important; }
         }
       `}</style>
 
-      <div className="floating butterfly">🦋</div>
-      <div className="floating flower">✿</div>
-      <div className="floating sparkle">✧</div>
-      <div className="floating butterfly">🦋</div>
-      <div className="floating flower">🌸</div>
-      <div className="floating sparkle">✦</div>
+      <span className="floating-decoration decoration-one">✦</span>
+      <span className="floating-decoration decoration-two">✧</span>
+      <span className="floating-decoration decoration-three">✦</span>
 
       <header className="site-header">
-        <div className="nav-wrap">
-          <a className="brand" href="#home">Madusha<span>.</span></a>
+        <div className="container nav">
+          <a className="brand" href="#home">
+            MADUSHA<span>.</span>
+          </a>
+
           <button
-            className="menu-button"
+            className="menu-toggle"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
           >
-            ☰
+            {menuOpen ? "×" : "☰"}
           </button>
+
           <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
-            {navItems.map(item => (
+            {navItems.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenu}
               >
                 {item}
               </a>
             ))}
+            <a
+              className="nav-contact"
+              href="#contact"
+              onClick={closeMenu}
+            >
+              Let's Connect ↗
+            </a>
           </nav>
         </div>
       </header>
 
       <main>
         <section className="hero" id="home">
-          <div>
-            <div className="eyebrow">Welcome to my portfolio</div>
-            <h1>Hi, I'm <span>Madusha.</span></h1>
-            <p className="hero-description">
-              Software Engineering Undergraduate | Creative Thinker
-              <br />
-              Exploring technology, creativity and meaningful digital experiences.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href="#projects">Explore My Work ↗</a>
-              <a className="btn btn-outline" href="#contact">Let's Connect</a>
-            </div>
-          </div>
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <div className="eyebrow">SOFTWARE & TECHNOLOGY</div>
 
-          <div className="photo-area">
-            <div className="photo-frame">
-              <img
-                src={PHOTO}
-                alt="Madusha profile"
-                onError={e => {
-                  e.currentTarget.style.opacity = "0";
-                }}
-              />
-            </div>
-            <div className="photo-caption">✦ Software & Creativity</div>
-          </div>
-        </section>
+              <h1>
+                MADUSHA
+                <br />
+                <span>KAVIDUNI.</span>
+              </h1>
 
-        <section className="section" id="about">
-          <div className="section-heading">
-            <div className="eyebrow">A little introduction</div>
-            <h2>About <span className="accent">Me</span></h2>
-            <p>Technology meets creativity.</p>
-          </div>
-          <div className="about-card">
-            <p>
-              Hello! I'm <span className="about-highlight">Madusha</span>,
-              a Software Engineering undergraduate at the University of Colombo.
-              I enjoy exploring technology, learning new programming skills
-              and building digital experiences.
-            </p>
-            <p>
-              Alongside my interest in software development, I have a passion
-              for fashion design and creative ideas. I believe that combining
-              technical knowledge with creativity can lead to meaningful
-              solutions.
-            </p>
-            <p>
-              My goal is to keep learning, improve my skills and create projects
-              that make a positive difference.
-            </p>
-          </div>
-        </section>
-
-        <section className="section" id="skills">
-          <div className="section-heading">
-            <div className="eyebrow">What I work with</div>
-            <h2>My <span className="accent">Skills</span></h2>
-            <p>Technologies and creative skills I continue to develop.</p>
-          </div>
-          <div className="skills-grid">
-            {skills.map((skill, index) => (
-              <div className="skill" key={skill}>
-                <span className="skill-icon">
-                  {["⌨️", "🌐", "⚛️", "🐍", "🗄️", "🔗", "🎨", "🧵"][index]}
-                </span>
-                {skill}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="projects">
-          <div className="section-heading">
-            <div className="eyebrow">Selected work</div>
-            <h2>Featured <span className="accent">Projects</span></h2>
-            <p>A selection of my learning and development projects.</p>
-          </div>
-          <div className="projects-grid">
-            {projects.map(project => (
-              <article className="project-card" key={project.number}>
-                <div className="project-number">{project.number}</div>
-                <div className="project-type">{project.type}</div>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-                <div className="tags">
-                  {project.tags.map(tag => <span key={tag}>{tag}</span>)}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="education">
-          <div className="section-heading">
-            <div className="eyebrow">My learning journey</div>
-            <h2>Education & <span className="accent">Certificates</span></h2>
-            <p>Learning today, building tomorrow.</p>
-          </div>
-          <div className="education-list">
-            {education.map(item => (
-              <article className="education-card" key={item.title}>
-                <div className="education-year">{item.year}</div>
-                <div>
-                  <h3>{item.title}</h3>
-                  <strong>{item.subtitle}</strong>
-                  <p>{item.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" id="contact">
-          <div className="section-heading">
-            <div className="eyebrow">Get in touch</div>
-            <h2>Let's <span className="accent">Connect</span></h2>
-            <p>Have an idea or opportunity? I'd love to hear from you.</p>
-          </div>
-
-          <div className="contact-wrap">
-            <div className="contact-info">
-              <h3>Let's create something meaningful.</h3>
-              <p>
-                I'm always interested in learning, connecting with people
-                and exploring new opportunities in technology and creativity.
+              <p className="hero-role">
+                Software Engineering Undergraduate
+                <br />
+                Aspiring Software Developer
               </p>
-              <span className="contact-label">LOCATION</span>
-              <p>Sri Lanka</p>
-              <span className="contact-label">GITHUB</span>
-              <p>
-                <a
-                  href="https://github.com/madusha-dev-bit"
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{ color: "#efb5d9" }}
-                >
-                  github.com/madusha-dev-bit
+
+              <p className="hero-description">
+                I am an undergraduate with an interest in software
+                development, modern web technologies and building
+                practical digital solutions. I enjoy learning new
+                technologies, solving problems and turning ideas into
+                meaningful projects.
+              </p>
+
+              <div className="hero-buttons">
+                <a className="btn btn-primary" href="#projects">
+                  Explore My Projects ↗
                 </a>
+                <button
+                  className="btn btn-outline"
+                  onClick={() => window.print()}
+                >
+                  Print / Save as PDF ↓
+                </button>
+              </div>
+
+              <div className="hero-status">
+                <span className="status-dot"></span>
+                Open to learning & opportunities
+              </div>
+            </div>
+
+            <div className="hero-photo-area">
+              <div>
+                <div className="photo-glow"></div>
+                <div className="photo-frame">
+                  <img src={PHOTO} alt="Madusha Kaviduni" />
+                </div>
+                <p className="photo-caption">
+                  SOFTWARE · CREATIVITY · INNOVATION
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about">
+          <div className="container">
+            <div className="section-heading">
+              <div className="section-label">01 / ABOUT ME</div>
+              <h2>
+                A little about <span>my journey.</span>
+              </h2>
+              <p className="section-description">
+                An introduction to my academic background, interests
+                and approach to technology.
               </p>
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <label htmlFor="name">Your Name</label>
-              <input id="name" name="name" type="text" placeholder="Enter your name" required />
+            <div className="about-grid">
+              <div className="panel">
+                <p className="about-text">
+                  I am <strong>Madusha Kaviduni</strong>, a Software
+                  Engineering undergraduate at the University of
+                  Colombo with a passion for technology and creative
+                  problem-solving.
+                  <br /><br />
+                  My interests include web development, programming,
+                  database technologies and designing user-friendly
+                  digital experiences. Through my personal projects,
+                  I continue to develop my technical knowledge and
+                  practical development skills.
+                  <br /><br />
+                  Alongside technology, I have an interest in fashion
+                  design and creativity. I believe that combining
+                  technical thinking with creative ideas can lead to
+                  better digital experiences.
+                </p>
 
-              <label htmlFor="email">Email Address</label>
-              <input id="email" name="email" type="email" placeholder="Enter your email" required />
+                <div className="about-highlights">
+                  <div className="highlight">
+                    <strong>IT</strong>
+                    <span>Undergraduate studies</span>
+                  </div>
+                  <div className="highlight">
+                    <strong>Web</strong>
+                    <span>Development interests</span>
+                  </div>
+                  <div className="highlight">
+                    <strong>Python</strong>
+                    <span>Programming learning</span>
+                  </div>
+                  <div className="highlight">
+                    <strong>Creative</strong>
+                    <span>Technology & design</span>
+                  </div>
+                </div>
+              </div>
 
-              <label htmlFor="message">Your Message</label>
-              <textarea id="message" name="message" placeholder="Write your message..." required />
+              <div className="panel about-side">
+                <h3>Professional Overview</h3>
+                <div className="detail-row">
+                  <span>Name</span>
+                  <span>Madusha Kaviduni</span>
+                </div>
+                <div className="detail-row">
+                  <span>Field</span>
+                  <span>Information Technology</span>
+                </div>
+                <div className="detail-row">
+                  <span>Education</span>
+                  <span>Undergraduate</span>
+                </div>
+                <div className="detail-row">
+                  <span>University</span>
+                  <span>University of Colombo</span>
+                </div>
+                <div className="detail-row">
+                  <span>Interests</span>
+                  <span>Software & Design</span>
+                </div>
+                <div className="detail-row">
+                  <span>GitHub</span>
+                  <span>madusha-dev-bit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              <input type="hidden" name="_subject" value="New Portfolio Message" />
+        <section id="skills">
+          <div className="container">
+            <div className="section-heading">
+              <div className="section-label">02 / TECHNICAL SKILLS</div>
+              <h2>
+                Technologies & <span>skills.</span>
+              </h2>
+              <p className="section-description">
+                Technologies and creative skills I have explored
+                through learning and project development.
+              </p>
+            </div>
 
-              <button className="btn btn-primary submit-button" type="submit" disabled={sending}>
-                {sending ? "Sending..." : "Send Message ↗"}
-              </button>
+            <div className="skills-grid">
+              {skills.map((skill, index) => (
+                <div className="skill-card" key={skill}>
+                  <div className="skill-icon">
+                    {["⌘", "</>", "⚛", "Py", "◈", "▦", "⑂", "✧", "◇"][index]}
+                  </div>
+                  <h3>{skill}</h3>
+                  <p className="skill-note">
+                    Learning & practical development
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-              {formStatus && <div className="form-status">{formStatus}</div>}
-            </form>
+        <section id="projects">
+          <div className="container">
+            <div className="section-heading">
+              <div className="section-label">03 / SELECTED WORK</div>
+              <h2>
+                Projects I've <span>worked on.</span>
+              </h2>
+              <p className="section-description">
+                A selection of personal development projects that
+                reflect my learning journey and interest in building
+                useful software solutions.
+              </p>
+            </div>
+
+            <div className="projects-grid">
+              {projects.map((project) => (
+                <article className="project-card" key={project.name}>
+                  <div className="project-top">
+                    <span className="project-number">
+                      {project.number} / PROJECT
+                    </span>
+                    <span className="project-icon">
+                      {project.icon}
+                    </span>
+                  </div>
+
+                  <div className="project-category">
+                    {project.category}
+                  </div>
+
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+
+                  <div className="tags">
+                    {project.tags.map((tag) => (
+                      <span className="tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    className="project-link"
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View GitHub Profile ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+
+            <div style={{ marginTop: 30 }}>
+              <a
+                className="btn btn-outline"
+                href={GITHUB}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Explore More on GitHub ↗
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="education">
+          <div className="container">
+            <div className="section-heading">
+              <div className="section-label">04 / EDUCATION</div>
+              <h2>
+                Education & <span>certifications.</span>
+              </h2>
+              <p className="section-description">
+                My academic background and additional learning
+                experiences.
+              </p>
+            </div>
+
+            <div className="education-list">
+              {education.map((item) => (
+                <article className="education-card" key={item.course}>
+                  <div className="education-date">{item.date}</div>
+                  <div>
+                    <h3>{item.place}</h3>
+                    <h4>{item.course}</h4>
+                    <p>{item.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact">
+          <div className="container">
+            <div className="section-heading">
+              <div className="section-label">05 / CONTACT</div>
+              <h2>
+                Let's start a <span>conversation.</span>
+              </h2>
+              <p className="section-description">
+                Have a project idea, opportunity or something
+                interesting to discuss? Feel free to get in touch.
+              </p>
+            </div>
+
+            <div className="contact-grid">
+              <div className="panel contact-info">
+                <h3>Get in touch</h3>
+                <p>
+                  I am always interested in learning, connecting
+                  with people and exploring new opportunities in
+                  technology.
+                </p>
+
+                <div className="contact-item">
+                  <span className="contact-icon">⌘</span>
+                  <div>
+                    <small>GITHUB</small>
+                    <strong>
+                      <a
+                        href={GITHUB}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        madusha-dev-bit ↗
+                      </a>
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="contact-item">
+                  <span className="contact-icon">⌂</span>
+                  <div>
+                    <small>UNIVERSITY</small>
+                    <strong>University of Colombo</strong>
+                  </div>
+                </div>
+
+                <div className="contact-item">
+                  <span className="contact-icon">✉</span>
+                  <div>
+                    <small>CONTACT</small>
+                    <strong>Send a message using the form</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="panel">
+                <form className="contact-form" onSubmit={handleSubmit}>
+                  <div className="form-group">
+                    <label htmlFor="name">Your Name</label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      placeholder="Enter your name"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="email">Email Address</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      placeholder="Enter your email"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="subject">Subject</label>
+                    <input
+                      id="subject"
+                      name="subject"
+                      type="text"
+                      placeholder="What is this about?"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message">Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      placeholder="Write your message here..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <input
+                    type="hidden"
+                    name="_subject"
+                    value="New Portfolio Contact Message"
+                  />
+
+                  <button
+                    className="btn btn-primary"
+                    type="submit"
+                    disabled={sending}
+                  >
+                    {sending ? "Sending..." : "Send Message ↗"}
+                  </button>
+
+                  {formStatus && (
+                    <p className="form-status" role="status">
+                      {formStatus}
+                    </p>
+                  )}
+                </form>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer>
-        Designed & built with care by <span>Madusha</span> · © {new Date().getFullYear()}
+      <footer className="footer">
+        <div className="container footer-inner">
+          <div>
+            <div className="footer-brand">
+              MADUSHA<span style={{ color: "var(--purple)" }}>.</span>
+            </div>
+            <p>Software Engineering Undergraduate</p>
+          </div>
+
+          <p>
+            © {new Date().getFullYear()} Madusha Kaviduni.
+            <br />
+            Designed with purpose and creativity.
+          </p>
+
+          <div className="footer-links">
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href={GITHUB} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
       </footer>
+
+      <button
+        className="back-top"
+        aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      >
+        ↑
+      </button>
     </div>
   );
 }
