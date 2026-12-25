@@ -14,6 +14,9 @@ const REPOSITORY =
 const ACTIONS =
   "https://github.com/madusha-dev-bit/madusha-portfolio/actions";
 
+const LINKEDIN =
+  "https://www.linkedin.com/in/madhusha-kavidhuni-788350380/";
+
 const CV = `${import.meta.env.BASE_URL}cv.pdf`;
 
 const skills = [
@@ -1227,6 +1230,16 @@ function App() {
             </a>
 
             <a
+              className="nav-external"
+              href={LINKEDIN}
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMenu}
+            >
+              LinkedIn ↗
+            </a>
+
+            <a
               className="nav-contact"
               href="#contact"
               onClick={closeMenu}
@@ -1296,6 +1309,15 @@ function App() {
                   rel="noreferrer"
                 >
                   GitHub Actions ↗
+                </a>
+
+                <a
+                  className="btn btn-outline"
+                  href={LINKEDIN}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn ↗
                 </a>
               </div>
 
@@ -1611,6 +1633,22 @@ function App() {
                 </div>
 
                 <div className="contact-item">
+                  <span className="contact-icon">in</span>
+                  <div>
+                    <small>LINKEDIN</small>
+                    <strong>
+                      <a
+                        href={LINKEDIN}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        LinkedIn Profile ↗
+                      </a>
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="contact-item">
                   <span className="contact-icon">⌂</span>
                   <div>
                     <small>UNIVERSITY</small>
@@ -1742,6 +1780,14 @@ function App() {
               rel="noreferrer"
             >
               Actions ↗
+            </a>
+
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn ↗
             </a>
           </div>
         </div>
