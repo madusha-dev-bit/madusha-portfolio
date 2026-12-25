@@ -2,11 +2,19 @@
 import React, { useState } from "react";
 
 const ENDPOINT = "https://formsubmit.app/f/a9fkpyuhes";
+
 const PHOTO =
   "https://raw.githubusercontent.com/madusha-dev-bit/madusha-portfolio/main/Madusha-Portfolio-Photo-1.png";
 
 const GITHUB = "https://github.com/madusha-dev-bit";
-const REPOSITORY = "https://github.com/madusha-dev-bit/madusha-portfolio";
+
+const REPOSITORY =
+  "https://github.com/madusha-dev-bit/madusha-portfolio";
+
+const ACTIONS =
+  "https://github.com/madusha-dev-bit/madusha-portfolio/actions";
+
+const CV = `${import.meta.env.BASE_URL}cv.pdf`;
 
 const skills = [
   "HTML & CSS",
@@ -29,7 +37,7 @@ const projects = [
       "A digital queue management system designed to improve queue handling and provide a more organized service experience.",
     tags: ["React", "Firebase", "JavaScript"],
     icon: "⌁",
-    github: "https://github.com/madusha-dev-bit",
+    github: GITHUB,
   },
   {
     number: "02",
@@ -39,7 +47,7 @@ const projects = [
       "A document management application that helps users organize and manage important digital documents.",
     tags: ["HTML", "CSS", "JavaScript"],
     icon: "▤",
-    github: "https://github.com/madusha-dev-bit",
+    github: GITHUB,
   },
   {
     number: "03",
@@ -49,7 +57,7 @@ const projects = [
       "A university learning management system concept with student access, learning resources and academic management features.",
     tags: ["Firebase", "JavaScript", "Database"],
     icon: "⌂",
-    github: "https://github.com/madusha-dev-bit",
+    github: GITHUB,
   },
 ];
 
@@ -59,7 +67,7 @@ const education = [
     place: "University of Colombo",
     course: "Bachelor of Information Technology",
     detail:
-      "Undergraduate studies focused on information technology, software development and computing.",
+      "Currently pursuing undergraduate studies in information technology, developing knowledge in programming, software development and computing.",
   },
   {
     date: "CERTIFICATE",
@@ -96,9 +104,10 @@ function App() {
     setSending(true);
     setFormStatus("");
 
-    try {
-      const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
+    try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
         body: formData,
@@ -108,13 +117,19 @@ function App() {
       });
 
       if (response.ok) {
-        setFormStatus("Thank you! Your message has been sent successfully.");
-        event.currentTarget.reset();
+        setFormStatus(
+          "Thank you! Your message has been sent successfully."
+        );
+        form.reset();
       } else {
-        setFormStatus("Unable to send your message. Please try again.");
+        setFormStatus(
+          "Unable to send your message. Please try again."
+        );
       }
     } catch (error) {
-      setFormStatus("Something went wrong. Please try again later.");
+      setFormStatus(
+        "Something went wrong. Please try again later."
+      );
     } finally {
       setSending(false);
     }
@@ -192,7 +207,7 @@ function App() {
           position: sticky;
           top: 0;
           z-index: 100;
-          background: rgba(9,11,22,.88);
+          background: rgba(9,11,22,.92);
           backdrop-filter: blur(18px);
           border-bottom: 1px solid var(--line);
         }
@@ -220,14 +235,15 @@ function App() {
         .nav-links {
           display: flex;
           align-items: center;
-          gap: 27px;
+          gap: 20px;
         }
 
         .nav-links a {
           color: var(--muted);
-          font-size: 12px;
+          font-size: 11px;
           font-weight: 600;
           transition: .25s;
+          white-space: nowrap;
         }
 
         .nav-links a:hover {
@@ -237,8 +253,12 @@ function App() {
         .nav-contact {
           border: 1px solid rgba(167,139,250,.55);
           border-radius: 8px;
-          padding: 10px 16px;
+          padding: 10px 13px;
           color: var(--white) !important;
+        }
+
+        .nav-external {
+          color: var(--pink) !important;
         }
 
         .menu-toggle {
@@ -306,7 +326,7 @@ function App() {
           color: var(--pink);
           font-size: clamp(15px, 2vw, 19px);
           font-weight: 600;
-          line-height: 1.6;
+          line-height: 1.7;
           margin-bottom: 18px;
         }
 
@@ -425,6 +445,92 @@ function App() {
           background: #75d6a2;
           border-radius: 50%;
           box-shadow: 0 0 12px rgba(117,214,162,.6);
+        }
+
+        /* Floating butterflies */
+
+        .butterfly-layer {
+          position: fixed;
+          inset: 0;
+          z-index: 2;
+          overflow: hidden;
+          pointer-events: none;
+        }
+
+        .butterfly {
+          position: absolute;
+          bottom: -70px;
+          color: var(--pink);
+          font-size: 24px;
+          opacity: 0;
+          text-shadow: 0 0 14px rgba(232,180,200,.5);
+          animation: butterflyFly 19s linear infinite;
+        }
+
+        .butterfly:nth-child(1) {
+          left: 7%;
+          font-size: 21px;
+          animation-duration: 22s;
+          animation-delay: 0s;
+        }
+
+        .butterfly:nth-child(2) {
+          left: 22%;
+          font-size: 16px;
+          animation-duration: 26s;
+          animation-delay: 4s;
+        }
+
+        .butterfly:nth-child(3) {
+          left: 43%;
+          font-size: 25px;
+          animation-duration: 23s;
+          animation-delay: 8s;
+        }
+
+        .butterfly:nth-child(4) {
+          left: 66%;
+          font-size: 18px;
+          animation-duration: 28s;
+          animation-delay: 2s;
+        }
+
+        .butterfly:nth-child(5) {
+          left: 86%;
+          font-size: 23px;
+          animation-duration: 24s;
+          animation-delay: 11s;
+        }
+
+        .butterfly:nth-child(6) {
+          left: 55%;
+          font-size: 14px;
+          animation-duration: 30s;
+          animation-delay: 15s;
+        }
+
+        @keyframes butterflyFly {
+          0% {
+            transform: translate3d(0, 0, 0) rotate(0deg);
+            opacity: 0;
+          }
+          10% {
+            opacity: .65;
+          }
+          25% {
+            transform: translate3d(35px, -25vh, 0) rotate(15deg);
+          }
+          50% {
+            transform: translate3d(-30px, -50vh, 0) rotate(-15deg);
+            opacity: .7;
+          }
+          75% {
+            transform: translate3d(45px, -75vh, 0) rotate(12deg);
+          }
+          100% {
+            transform: translate3d(-20px, -110vh, 0) rotate(-12deg);
+            opacity: 0;
+          }
         }
 
         .section-heading {
@@ -723,6 +829,26 @@ function App() {
           line-height: 1.8;
         }
 
+        .fashion-note {
+          margin-top: 20px;
+          padding: 18px 20px;
+          border: 1px solid rgba(232,180,200,.18);
+          border-radius: 10px;
+          background: rgba(232,180,200,.045);
+        }
+
+        .fashion-note h3 {
+          color: var(--pink);
+          font-size: 13px;
+          margin-bottom: 7px;
+        }
+
+        .fashion-note p {
+          color: var(--muted);
+          font-size: 11px;
+          line-height: 1.9;
+        }
+
         .contact-grid {
           display: grid;
           grid-template-columns: .8fr 1.2fr;
@@ -878,40 +1004,6 @@ function App() {
           transform: translateY(-3px);
         }
 
-        .floating-decoration {
-          position: absolute;
-          z-index: 0;
-          pointer-events: none;
-          color: var(--pink);
-          opacity: .28;
-          animation: floatDecoration 12s ease-in-out infinite;
-        }
-
-        .decoration-one {
-          top: 16%;
-          left: 4%;
-          font-size: 20px;
-        }
-
-        .decoration-two {
-          top: 55%;
-          right: 5%;
-          font-size: 17px;
-          animation-delay: 2s;
-        }
-
-        .decoration-three {
-          top: 85%;
-          left: 8%;
-          font-size: 15px;
-          animation-delay: 4s;
-        }
-
-        @keyframes floatDecoration {
-          0%,100% { transform: translateY(0) rotate(0deg); }
-          50% { transform: translateY(-24px) rotate(12deg); }
-        }
-
         a:focus-visible,
         button:focus-visible {
           outline: 2px solid var(--pink);
@@ -919,7 +1011,7 @@ function App() {
         }
 
         @media (max-width: 850px) {
-          .nav-links { gap: 15px; }
+          .nav-links { gap: 12px; }
           .nav-links a { font-size: 10px; }
           .hero-grid { gap: 30px; }
           .projects-grid { grid-template-columns: repeat(2, 1fr); }
@@ -977,7 +1069,11 @@ function App() {
             letter-spacing: -2px;
           }
 
-          .hero-description { margin-left: auto; margin-right: auto; }
+          .hero-description {
+            margin-left: auto;
+            margin-right: auto;
+          }
+
           .hero-buttons { justify-content: center; }
           .eyebrow { justify-content: center; }
           .hero-status { justify-content: center; }
@@ -1017,7 +1113,10 @@ function App() {
 
           .panel { padding: 22px; }
           .section-heading { margin-bottom: 30px; }
-          .footer-inner { flex-direction: column; text-align: center; }
+          .footer-inner {
+            flex-direction: column;
+            text-align: center;
+          }
           .footer-links { justify-content: center; }
         }
 
@@ -1043,11 +1142,12 @@ function App() {
           }
 
           .site-header, .back-top, .hero-buttons,
-          .contact-form, .floating-decoration {
+          .contact-form, .butterfly-layer {
             display: none !important;
           }
 
           section { padding: 25px 0; }
+
           .panel, .project-card, .skill-card,
           .education-card {
             background: white !important;
@@ -1070,9 +1170,15 @@ function App() {
         }
       `}</style>
 
-      <span className="floating-decoration decoration-one">✦</span>
-      <span className="floating-decoration decoration-two">✧</span>
-      <span className="floating-decoration decoration-three">✦</span>
+      {/* Floating butterfly animation */}
+      <div className="butterfly-layer" aria-hidden="true">
+        <span className="butterfly">🦋</span>
+        <span className="butterfly">🦋</span>
+        <span className="butterfly">🦋</span>
+        <span className="butterfly">🦋</span>
+        <span className="butterfly">🦋</span>
+        <span className="butterfly">🦋</span>
+      </div>
 
       <header className="site-header">
         <div className="container nav">
@@ -1099,6 +1205,27 @@ function App() {
                 {item}
               </a>
             ))}
+
+            <a
+              className="nav-external"
+              href={GITHUB}
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMenu}
+            >
+              GitHub ↗
+            </a>
+
+            <a
+              className="nav-external"
+              href={ACTIONS}
+              target="_blank"
+              rel="noreferrer"
+              onClick={closeMenu}
+            >
+              Actions ↗
+            </a>
+
             <a
               className="nav-contact"
               href="#contact"
@@ -1114,7 +1241,9 @@ function App() {
         <section className="hero" id="home">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="eyebrow">SOFTWARE & TECHNOLOGY</div>
+              <div className="eyebrow">
+                SOFTWARE DEVELOPMENT & LEARNING
+              </div>
 
               <h1>
                 MADUSHA
@@ -1125,32 +1254,54 @@ function App() {
               <p className="hero-role">
                 Software Engineering Undergraduate
                 <br />
-                Aspiring Software Developer
+                Aspiring Software Development Intern
               </p>
 
               <p className="hero-description">
-                I am an undergraduate with an interest in software
-                development, modern web technologies and building
-                practical digital solutions. I enjoy learning new
-                technologies, solving problems and turning ideas into
-                meaningful projects.
+                I am an undergraduate student at the University of
+                Colombo, currently learning and developing my knowledge
+                in software development. I am interested in understanding
+                how software applications are created, exploring
+                technologies and improving my problem-solving skills.
+                I am looking forward to gaining practical experience
+                through an internship opportunity.
               </p>
 
               <div className="hero-buttons">
                 <a className="btn btn-primary" href="#projects">
                   Explore My Projects ↗
                 </a>
-                <button
+
+                <a
                   className="btn btn-outline"
-                  onClick={() => window.print()}
+                  href={CV}
+                  download="Madusha_Kaviduni_CV.pdf"
                 >
-                  Print / Save as PDF ↓
-                </button>
+                  Download CV ↓
+                </a>
+
+                <a
+                  className="btn btn-outline"
+                  href={GITHUB}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub ↗
+                </a>
+
+                <a
+                  className="btn btn-outline"
+                  href={ACTIONS}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub Actions ↗
+                </a>
               </div>
 
               <div className="hero-status">
                 <span className="status-dot"></span>
-                Open to learning & opportunities
+                Looking for a Software Development Internship
               </div>
             </div>
 
@@ -1161,7 +1312,7 @@ function App() {
                   <img src={PHOTO} alt="Madusha Kaviduni" />
                 </div>
                 <p className="photo-caption">
-                  SOFTWARE · CREATIVITY · INNOVATION
+                  LEARNING · CREATIVITY · GROWTH
                 </p>
               </div>
             </div>
@@ -1176,73 +1327,91 @@ function App() {
                 A little about <span>my journey.</span>
               </h2>
               <p className="section-description">
-                An introduction to my academic background, interests
-                and approach to technology.
+                My academic journey, learning interests and future
+                aspirations in software development.
               </p>
             </div>
 
             <div className="about-grid">
               <div className="panel">
                 <p className="about-text">
-                  I am <strong>Madusha Kaviduni</strong>, a Software
-                  Engineering undergraduate at the University of
-                  Colombo with a passion for technology and creative
-                  problem-solving.
+                  I am <strong>Madusha Kaviduni</strong>, an undergraduate
+                  student at the <strong>University of Colombo</strong>,
+                  currently building my knowledge in software development.
                   <br /><br />
-                  My interests include web development, programming,
-                  database technologies and designing user-friendly
-                  digital experiences. Through my personal projects,
-                  I continue to develop my technical knowledge and
-                  practical development skills.
+                  I am still learning and exploring different areas of
+                  software development, including programming, web
+                  technologies and databases. I enjoy understanding how
+                  applications work, learning new concepts and improving
+                  my problem-solving abilities through practical projects.
                   <br /><br />
-                  Alongside technology, I have an interest in fashion
-                  design and creativity. I believe that combining
-                  technical thinking with creative ideas can lead to
-                  better digital experiences.
+                  My current career goal is to gain industry exposure
+                  through a <strong>Software Development Internship</strong>.
+                  I hope to learn from experienced professionals, work
+                  with real-world tasks and gradually improve my technical
+                  and professional skills.
+                  <br /><br />
+                  Alongside my interest in technology, I also have a small
+                  creative interest in <strong>fashion design</strong>.
+                  I enjoy exploring design ideas and creative concepts.
                 </p>
 
                 <div className="about-highlights">
                   <div className="highlight">
-                    <strong>IT</strong>
+                    <strong>BIT</strong>
                     <span>Undergraduate studies</span>
                   </div>
+
                   <div className="highlight">
-                    <strong>Web</strong>
-                    <span>Development interests</span>
+                    <strong>Learning</strong>
+                    <span>Software development</span>
                   </div>
+
                   <div className="highlight">
-                    <strong>Python</strong>
-                    <span>Programming learning</span>
+                    <strong>Internship</strong>
+                    <span>Career goal</span>
                   </div>
+
                   <div className="highlight">
                     <strong>Creative</strong>
-                    <span>Technology & design</span>
+                    <span>Interest in design</span>
                   </div>
                 </div>
               </div>
 
               <div className="panel about-side">
-                <h3>Professional Overview</h3>
+                <h3>Academic & Career Overview</h3>
+
                 <div className="detail-row">
                   <span>Name</span>
                   <span>Madusha Kaviduni</span>
                 </div>
+
                 <div className="detail-row">
-                  <span>Field</span>
-                  <span>Information Technology</span>
+                  <span>Current Status</span>
+                  <span>Undergraduate Student</span>
                 </div>
-                <div className="detail-row">
-                  <span>Education</span>
-                  <span>Undergraduate</span>
-                </div>
+
                 <div className="detail-row">
                   <span>University</span>
                   <span>University of Colombo</span>
                 </div>
+
                 <div className="detail-row">
-                  <span>Interests</span>
-                  <span>Software & Design</span>
+                  <span>Learning Area</span>
+                  <span>Software Development</span>
                 </div>
+
+                <div className="detail-row">
+                  <span>Career Goal</span>
+                  <span>Internship</span>
+                </div>
+
+                <div className="detail-row">
+                  <span>Creative Interest</span>
+                  <span>Fashion Design</span>
+                </div>
+
                 <div className="detail-row">
                   <span>GitHub</span>
                   <span>madusha-dev-bit</span>
@@ -1255,13 +1424,14 @@ function App() {
         <section id="skills">
           <div className="container">
             <div className="section-heading">
-              <div className="section-label">02 / TECHNICAL SKILLS</div>
+              <div className="section-label">02 / SKILLS & LEARNING</div>
               <h2>
                 Technologies & <span>skills.</span>
               </h2>
               <p className="section-description">
-                Technologies and creative skills I have explored
-                through learning and project development.
+                Technologies and creative skills I have been exploring
+                through my studies, self-learning and personal projects.
+                I am continuously learning and improving my knowledge.
               </p>
             </div>
 
@@ -1271,9 +1441,11 @@ function App() {
                   <div className="skill-icon">
                     {["⌘", "</>", "⚛", "Py", "◈", "▦", "⑂", "✧", "◇"][index]}
                   </div>
+
                   <h3>{skill}</h3>
+
                   <p className="skill-note">
-                    Learning & practical development
+                    Learning & practical experience
                   </p>
                 </div>
               ))}
@@ -1289,9 +1461,9 @@ function App() {
                 Projects I've <span>worked on.</span>
               </h2>
               <p className="section-description">
-                A selection of personal development projects that
-                reflect my learning journey and interest in building
-                useful software solutions.
+                A selection of personal projects and learning experiences
+                that help me understand software concepts and develop
+                practical skills.
               </p>
             </div>
 
@@ -1302,6 +1474,7 @@ function App() {
                     <span className="project-number">
                       {project.number} / PROJECT
                     </span>
+
                     <span className="project-icon">
                       {project.icon}
                     </span>
@@ -1312,6 +1485,7 @@ function App() {
                   </div>
 
                   <h3>{project.name}</h3>
+
                   <p>{project.description}</p>
 
                   <div className="tags">
@@ -1334,7 +1508,7 @@ function App() {
               ))}
             </div>
 
-            <div style={{ marginTop: 30 }}>
+            <div style={{ marginTop: 30, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a
                 className="btn btn-outline"
                 href={GITHUB}
@@ -1342,6 +1516,15 @@ function App() {
                 rel="noreferrer"
               >
                 Explore More on GitHub ↗
+              </a>
+
+              <a
+                className="btn btn-outline"
+                href={ACTIONS}
+                target="_blank"
+                rel="noreferrer"
+              >
+                View GitHub Actions ↗
               </a>
             </div>
           </div>
@@ -1363,7 +1546,10 @@ function App() {
             <div className="education-list">
               {education.map((item) => (
                 <article className="education-card" key={item.course}>
-                  <div className="education-date">{item.date}</div>
+                  <div className="education-date">
+                    {item.date}
+                  </div>
+
                   <div>
                     <h3>{item.place}</h3>
                     <h4>{item.course}</h4>
@@ -1371,6 +1557,15 @@ function App() {
                   </div>
                 </article>
               ))}
+            </div>
+
+            <div className="fashion-note">
+              <h3>Creative Interest – Fashion Design</h3>
+              <p>
+                I also enjoy exploring fashion design as a creative
+                interest. It allows me to express ideas through colours,
+                styles and design concepts alongside my technology studies.
+              </p>
             </div>
           </div>
         </section>
@@ -1383,18 +1578,20 @@ function App() {
                 Let's start a <span>conversation.</span>
               </h2>
               <p className="section-description">
-                Have a project idea, opportunity or something
-                interesting to discuss? Feel free to get in touch.
+                Interested in connecting, discussing learning
+                opportunities or sharing something interesting?
+                Feel free to get in touch.
               </p>
             </div>
 
             <div className="contact-grid">
               <div className="panel contact-info">
                 <h3>Get in touch</h3>
+
                 <p>
-                  I am always interested in learning, connecting
-                  with people and exploring new opportunities in
-                  technology.
+                  I am interested in learning, connecting with people
+                  and exploring opportunities to gain practical
+                  experience in software development.
                 </p>
 
                 <div className="contact-item">
@@ -1431,9 +1628,13 @@ function App() {
               </div>
 
               <div className="panel">
-                <form className="contact-form" onSubmit={handleSubmit}>
+                <form
+                  className="contact-form"
+                  onSubmit={handleSubmit}
+                >
                   <div className="form-group">
                     <label htmlFor="name">Your Name</label>
+
                     <input
                       id="name"
                       name="name"
@@ -1445,6 +1646,7 @@ function App() {
 
                   <div className="form-group">
                     <label htmlFor="email">Email Address</label>
+
                     <input
                       id="email"
                       name="email"
@@ -1456,6 +1658,7 @@ function App() {
 
                   <div className="form-group">
                     <label htmlFor="subject">Subject</label>
+
                     <input
                       id="subject"
                       name="subject"
@@ -1467,6 +1670,7 @@ function App() {
 
                   <div className="form-group">
                     <label htmlFor="message">Message</label>
+
                     <textarea
                       id="message"
                       name="message"
@@ -1505,9 +1709,12 @@ function App() {
         <div className="container footer-inner">
           <div>
             <div className="footer-brand">
-              MADUSHA<span style={{ color: "var(--purple)" }}>.</span>
+              MADUSHA
+              <span style={{ color: "var(--purple)" }}>.</span>
             </div>
+
             <p>Software Engineering Undergraduate</p>
+            <p>Aspiring Software Development Intern</p>
           </div>
 
           <p>
@@ -1518,9 +1725,23 @@ function App() {
 
           <div className="footer-links">
             <a href="#home">Home</a>
+
             <a href="#projects">Projects</a>
-            <a href={GITHUB} target="_blank" rel="noreferrer">
+
+            <a
+              href={GITHUB}
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub ↗
+            </a>
+
+            <a
+              href={ACTIONS}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Actions ↗
             </a>
           </div>
         </div>
@@ -1529,7 +1750,9 @@ function App() {
       <button
         className="back-top"
         aria-label="Back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() =>
+          window.scrollTo({ top: 0, behavior: "smooth" })
+        }
       >
         ↑
       </button>
