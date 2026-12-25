@@ -3,6 +3,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/madusha-portfolio/',
+  base: process.env.GITHUB_ACTIONS
+    ? '/madusha-portfolio/'
+    : '/',
   plugins: [react()],
 });
