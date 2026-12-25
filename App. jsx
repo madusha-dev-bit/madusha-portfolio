@@ -54,22 +54,23 @@ export default function App() {
 
     if (!("IntersectionObserver" in window)) {
       elements.forEach((el) => el.classList.add("visible"));
-      return;
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+
+      return () => observer.disconnect();
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    elements.forEach((el) => observer.observe(el));
 
     const handleScroll = () => {
       setShowTop(window.scrollY > 450);
@@ -78,7 +79,6 @@ export default function App() {
     window.addEventListener("scroll", handleScroll);
 
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
@@ -148,7 +148,10 @@ export default function App() {
         }
 
         .app {
+          position: relative;
+          isolation: isolate;
           overflow: hidden;
+          min-height: 100vh;
         }
 
         .container {
@@ -156,12 +159,133 @@ export default function App() {
           margin: auto;
         }
 
+        /* ANIMATED WEBSITE BACKGROUND */
+
+        .ambient-background {
+          position: fixed;
+          inset: 0;
+          overflow: hidden;
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .ambient-orb {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(75px);
+          opacity: .22;
+          animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+
+        .orb-one {
+          width: 280px;
+          height: 280px;
+          background: #795bd0;
+          top: 8%;
+          left: -100px;
+        }
+
+        .orb-two {
+          width: 330px;
+          height: 330px;
+          background: #3e59d4;
+          top: 38%;
+          right: -140px;
+          animation-delay: -5s;
+        }
+
+        .orb-three {
+          width: 240px;
+          height: 240px;
+          background: #a45de8;
+          top: 72%;
+          left: 22%;
+          animation-delay: -9s;
+        }
+
+        .orb-four {
+          width: 220px;
+          height: 220px;
+          background: #536de8;
+          top: 115%;
+          right: 12%;
+          animation-delay: -12s;
+        }
+
+        .floating-shape {
+          position: absolute;
+          width: 55px;
+          height: 55px;
+          border: 1px solid rgba(190,165,255,.22);
+          border-radius: 50%;
+          animation: shapeFloat 14s ease-in-out infinite;
+        }
+
+        .shape-one {
+          top: 18%;
+          left: 12%;
+          width: 45px;
+          height: 45px;
+        }
+
+        .shape-two {
+          top: 42%;
+          right: 13%;
+          width: 70px;
+          height: 70px;
+          animation-delay: -4s;
+        }
+
+        .shape-three {
+          top: 65%;
+          left: 75%;
+          width: 35px;
+          height: 35px;
+          animation-delay: -7s;
+        }
+
+        .shape-four {
+          top: 88%;
+          left: 10%;
+          width: 65px;
+          height: 65px;
+          animation-delay: -2s;
+        }
+
+        .floating-dot {
+          position: absolute;
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background: #c4a9ff;
+          box-shadow: 0 0 15px 3px rgba(169,140,242,.65);
+          animation: particleFloat 9s ease-in-out infinite;
+        }
+
+        .dot-one { top: 12%; left: 45%; }
+        .dot-two { top: 30%; left: 80%; animation-delay: -2s; }
+        .dot-three { top: 55%; left: 25%; animation-delay: -4s; }
+        .dot-four { top: 76%; left: 60%; animation-delay: -6s; }
+        .dot-five { top: 93%; left: 85%; animation-delay: -3s; }
+        .dot-six { top: 110%; left: 35%; animation-delay: -5s; }
+
+        /* KEEP WEBSITE CONTENT ABOVE BACKGROUND */
+
+        .app > nav,
+        .app > header,
+        .app > section,
+        .app > footer,
+        .app > .back-top {
+          position: relative;
+          z-index: 2;
+        }
+
         /* NAVIGATION */
 
         nav {
-          position: sticky;
+          position: sticky !important;
           top: 0;
-          z-index: 100;
+          z-index: 100 !important;
           background: rgba(8,10,22,.86);
           backdrop-filter: blur(20px);
           border-bottom: 1px solid rgba(190,165,255,.14);
@@ -251,32 +375,31 @@ export default function App() {
           animation: heroEnter 1s ease both;
         }
 
-        /* PROFILE PHOTO - UPDATED DESIGN */
+        /* PROFILE PHOTO */
 
         .profile-photo {
           display: block;
-          width: 250px;
-          height: 300px;
+          width: 150px;
+          height: 150px;
           object-fit: cover;
           object-position: center 25%;
-          border-radius: 28px 28px 75px 28px;
-          border: 3px solid transparent;
-          background:
-            linear-gradient(#111329, #111329) padding-box,
-            linear-gradient(135deg, #c4a9ff, #795bd0, #536de8) border-box;
+          border-radius: 50%;
+          padding: 4px;
+          border: 2px solid #a98cf2;
+          background: linear-gradient(135deg, #c4a9ff, #795bd0, #536de8);
           box-shadow:
-            0 15px 40px rgba(0,0,0,.35),
-            0 0 30px rgba(153,117,245,.25);
-          margin-bottom: 30px;
+            0 10px 30px rgba(0,0,0,.35),
+            0 0 25px rgba(153,117,245,.30);
+          margin-bottom: 25px;
           animation: float 5s ease-in-out infinite;
           transition: .4s ease;
         }
 
         .profile-photo:hover {
-          transform: translateY(-6px);
+          transform: translateY(-5px) scale(1.04);
           box-shadow:
-            0 20px 45px rgba(0,0,0,.4),
-            0 0 40px rgba(153,117,245,.4);
+            0 15px 35px rgba(0,0,0,.4),
+            0 0 35px rgba(153,117,245,.45);
         }
 
         .eyebrow {
@@ -357,6 +480,7 @@ export default function App() {
         section {
           padding: 100px 0;
           position: relative;
+          background: transparent;
         }
 
         .section-label {
@@ -702,7 +826,7 @@ export default function App() {
         /* BACK TO TOP */
 
         .back-top {
-          position: fixed;
+          position: fixed !important;
           bottom: 25px;
           right: 22px;
           width: 45px;
@@ -715,7 +839,7 @@ export default function App() {
           justify-content: center;
           font-size: 22px;
           box-shadow: 0 5px 25px rgba(133,99,222,.35);
-          z-index: 50;
+          z-index: 110 !important;
           transition: .3s;
         }
 
@@ -742,6 +866,38 @@ export default function App() {
 
         @keyframes gradientMove {
           to { background-position: 200% center; }
+        }
+
+        @keyframes orbFloat {
+          0% {
+            transform: translate(0, 0) scale(1);
+          }
+          50% {
+            transform: translate(70px, -90px) scale(1.2);
+          }
+          100% {
+            transform: translate(-45px, 100px) scale(.85);
+          }
+        }
+
+        @keyframes shapeFloat {
+          0%, 100% {
+            transform: translate(0, 0) rotate(0deg);
+          }
+          50% {
+            transform: translate(35px, -65px) rotate(180deg);
+          }
+        }
+
+        @keyframes particleFloat {
+          0%, 100% {
+            transform: translateY(0) scale(.7);
+            opacity: .3;
+          }
+          50% {
+            transform: translateY(-75px) scale(1.4);
+            opacity: 1;
+          }
         }
 
         /* MOBILE */
@@ -774,9 +930,8 @@ export default function App() {
           }
 
           .profile-photo {
-            width: 190px;
-            height: 235px;
-            border-radius: 22px 22px 55px 22px;
+            width: 125px;
+            height: 125px;
           }
 
           section {
@@ -802,6 +957,20 @@ export default function App() {
 
           .about-card {
             padding: 27px;
+          }
+
+          .orb-one {
+            width: 180px;
+            height: 180px;
+          }
+
+          .orb-two {
+            width: 210px;
+            height: 210px;
+          }
+
+          .floating-shape {
+            opacity: .5;
           }
         }
 
@@ -836,6 +1005,27 @@ export default function App() {
       `}</style>
 
       <div className="app">
+
+        {/* ANIMATED BACKGROUND LAYER */}
+
+        <div className="ambient-background" aria-hidden="true">
+          <div className="ambient-orb orb-one"></div>
+          <div className="ambient-orb orb-two"></div>
+          <div className="ambient-orb orb-three"></div>
+          <div className="ambient-orb orb-four"></div>
+
+          <div className="floating-shape shape-one"></div>
+          <div className="floating-shape shape-two"></div>
+          <div className="floating-shape shape-three"></div>
+          <div className="floating-shape shape-four"></div>
+
+          <div className="floating-dot dot-one"></div>
+          <div className="floating-dot dot-two"></div>
+          <div className="floating-dot dot-three"></div>
+          <div className="floating-dot dot-four"></div>
+          <div className="floating-dot dot-five"></div>
+          <div className="floating-dot dot-six"></div>
+        </div>
 
         {/* NAVIGATION */}
 
@@ -1123,8 +1313,6 @@ export default function App() {
                     required
                   />
                 </div>
-
-                {/* Spam protection */}
 
                 <input
                   type="text"
