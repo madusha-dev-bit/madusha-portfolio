@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 const ENDPOINT = "https://formsubmit.app/f/a9fkpyuhes";
@@ -51,11 +50,12 @@ export default function App() {
 
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
+    let observer;
 
     if (!("IntersectionObserver" in window)) {
       elements.forEach((el) => el.classList.add("visible"));
     } else {
-      const observer = new IntersectionObserver(
+      observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -68,8 +68,6 @@ export default function App() {
       );
 
       elements.forEach((el) => observer.observe(el));
-
-      return () => observer.disconnect();
     }
 
     const handleScroll = () => {
@@ -77,8 +75,10 @@ export default function App() {
     };
 
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
 
     return () => {
+      if (observer) observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
@@ -88,7 +88,9 @@ export default function App() {
     setFormStatus("sending");
     setError("");
 
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
     data.set("_ts", String(Date.now()));
     data.set("_subject", "New Portfolio Contact Message");
 
@@ -108,7 +110,7 @@ export default function App() {
       }
 
       setFormStatus("success");
-      e.currentTarget.reset();
+      form.reset();
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
       setFormStatus("error");
@@ -159,14 +161,14 @@ export default function App() {
           margin: auto;
         }
 
-        /* ANIMATED WEBSITE BACKGROUND */
+        /* ANIMATED BACKGROUND */
 
         .ambient-background {
           position: fixed;
           inset: 0;
           overflow: hidden;
           pointer-events: none;
-          z-index: 1;
+          z-index: -1;
         }
 
         .ambient-orb {
@@ -212,6 +214,8 @@ export default function App() {
           animation-delay: -12s;
         }
 
+        /* FLOATING CIRCLES */
+
         .floating-shape {
           position: absolute;
           width: 55px;
@@ -252,6 +256,8 @@ export default function App() {
           animation-delay: -2s;
         }
 
+        /* FLOATING PARTICLES */
+
         .floating-dot {
           position: absolute;
           width: 5px;
@@ -269,15 +275,55 @@ export default function App() {
         .dot-five { top: 93%; left: 85%; animation-delay: -3s; }
         .dot-six { top: 110%; left: 35%; animation-delay: -5s; }
 
-        /* KEEP WEBSITE CONTENT ABOVE BACKGROUND */
+        /* FLOATING CAKE DECORATIONS */
 
-        .app > nav,
-        .app > header,
-        .app > section,
-        .app > footer,
-        .app > .back-top {
-          position: relative;
-          z-index: 2;
+        .cake-decoration {
+          position: absolute;
+          font-size: 28px;
+          opacity: .35;
+          filter: drop-shadow(0 0 12px rgba(195,157,255,.4));
+          animation: cakeFloat 12s ease-in-out infinite;
+        }
+
+        .cake-one {
+          top: 14%;
+          right: 18%;
+          animation-delay: -1s;
+        }
+
+        .cake-two {
+          top: 38%;
+          left: 8%;
+          font-size: 23px;
+          animation-delay: -5s;
+        }
+
+        .cake-three {
+          top: 60%;
+          right: 8%;
+          font-size: 32px;
+          animation-delay: -3s;
+        }
+
+        .cake-four {
+          top: 82%;
+          left: 45%;
+          font-size: 24px;
+          animation-delay: -7s;
+        }
+
+        .cake-five {
+          top: 105%;
+          right: 30%;
+          font-size: 30px;
+          animation-delay: -4s;
+        }
+
+        .cake-six {
+          top: 125%;
+          left: 18%;
+          font-size: 26px;
+          animation-delay: -8s;
         }
 
         /* NAVIGATION */
@@ -375,12 +421,12 @@ export default function App() {
           animation: heroEnter 1s ease both;
         }
 
-        /* PROFILE PHOTO */
+        /* FULLY ROUND PROFILE PHOTO */
 
         .profile-photo {
           display: block;
-          width: 150px;
-          height: 150px;
+          width: 160px;
+          height: 160px;
           object-fit: cover;
           object-position: center 25%;
           border-radius: 50%;
@@ -389,17 +435,18 @@ export default function App() {
           background: linear-gradient(135deg, #c4a9ff, #795bd0, #536de8);
           box-shadow:
             0 10px 30px rgba(0,0,0,.35),
-            0 0 25px rgba(153,117,245,.30);
+            0 0 25px rgba(153,117,245,.30),
+            0 0 50px rgba(153,117,245,.12);
           margin-bottom: 25px;
           animation: float 5s ease-in-out infinite;
           transition: .4s ease;
         }
 
         .profile-photo:hover {
-          transform: translateY(-5px) scale(1.04);
+          transform: translateY(-5px) scale(1.05);
           box-shadow:
             0 15px 35px rgba(0,0,0,.4),
-            0 0 35px rgba(153,117,245,.45);
+            0 0 35px rgba(153,117,245,.55);
         }
 
         .eyebrow {
@@ -869,24 +916,14 @@ export default function App() {
         }
 
         @keyframes orbFloat {
-          0% {
-            transform: translate(0, 0) scale(1);
-          }
-          50% {
-            transform: translate(70px, -90px) scale(1.2);
-          }
-          100% {
-            transform: translate(-45px, 100px) scale(.85);
-          }
+          0% { transform: translate(0, 0) scale(1); }
+          50% { transform: translate(70px, -90px) scale(1.2); }
+          100% { transform: translate(-45px, 100px) scale(.85); }
         }
 
         @keyframes shapeFloat {
-          0%, 100% {
-            transform: translate(0, 0) rotate(0deg);
-          }
-          50% {
-            transform: translate(35px, -65px) rotate(180deg);
-          }
+          0%, 100% { transform: translate(0, 0) rotate(0deg); }
+          50% { transform: translate(35px, -65px) rotate(180deg); }
         }
 
         @keyframes particleFloat {
@@ -897,6 +934,17 @@ export default function App() {
           50% {
             transform: translateY(-75px) scale(1.4);
             opacity: 1;
+          }
+        }
+
+        @keyframes cakeFloat {
+          0%, 100% {
+            transform: translateY(0) rotate(-8deg);
+            opacity: .22;
+          }
+          50% {
+            transform: translateY(-55px) rotate(12deg);
+            opacity: .65;
           }
         }
 
@@ -930,8 +978,8 @@ export default function App() {
           }
 
           .profile-photo {
-            width: 125px;
-            height: 125px;
+            width: 130px;
+            height: 130px;
           }
 
           section {
@@ -972,6 +1020,10 @@ export default function App() {
           .floating-shape {
             opacity: .5;
           }
+
+          .cake-decoration {
+            font-size: 21px;
+          }
         }
 
         @media(max-width: 380px) {
@@ -1006,7 +1058,7 @@ export default function App() {
 
       <div className="app">
 
-        {/* ANIMATED BACKGROUND LAYER */}
+        {/* ANIMATED BACKGROUND */}
 
         <div className="ambient-background" aria-hidden="true">
           <div className="ambient-orb orb-one"></div>
@@ -1025,6 +1077,13 @@ export default function App() {
           <div className="floating-dot dot-four"></div>
           <div className="floating-dot dot-five"></div>
           <div className="floating-dot dot-six"></div>
+
+          <div className="cake-decoration cake-one">🎂</div>
+          <div className="cake-decoration cake-two">🧁</div>
+          <div className="cake-decoration cake-three">🍰</div>
+          <div className="cake-decoration cake-four">✨</div>
+          <div className="cake-decoration cake-five">🎂</div>
+          <div className="cake-decoration cake-six">🧁</div>
         </div>
 
         {/* NAVIGATION */}
